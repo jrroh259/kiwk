@@ -13,9 +13,10 @@
   header .meta { color:var(--gray); font-size:13px; }
   .bar { display:flex; gap:16px; flex-wrap:wrap; align-items:center; padding:8px 24px; background:var(--bg); border-bottom:1px solid var(--line); font-size:13px; }
   .bar label { display:inline-flex; align-items:center; gap:4px; cursor:pointer; }
+  .bar button { font:inherit; padding:3px 10px; border:1px solid var(--line); border-radius:4px; background:#fff; cursor:pointer; }
   .bar select, .bar input[type=search] { font:inherit; padding:3px 6px; border:1px solid var(--line); border-radius:4px; }
   .sw { display:inline-block; width:18px; height:0; border-top:3px solid; vertical-align:middle; }
-  main { display:grid; grid-template-columns: minmax(0,1fr) 380px; min-height: calc(100vh - 110px); }
+  main { display:grid; grid-template-columns: minmax(0,1fr) 380px; min-height: 70vh; }
   #chartwrap { overflow:auto; position:relative; }
   svg text { font-family: inherit; }
   aside { border-left:1px solid var(--line); padding:16px 18px; overflow:auto; max-height: calc(100vh - 110px); font-size:13.5px; }
@@ -40,6 +41,18 @@
   .edge:hover, .edge.sel { opacity:1; stroke-width:4 !important; }
   .colhead { font-size:11px; font-weight:700; fill:var(--gray); letter-spacing:.06em; }
   .grouphead { font-size:11px; fill:var(--gray); }
+  #ptwrap { border-bottom:1px solid var(--line); padding:8px 24px 12px; }
+  #ptwrap summary { cursor:pointer; font-weight:700; color:var(--navy); font-size:14px; }
+  .ptgrid { display:grid; grid-template-columns: repeat(18, 30px); grid-auto-rows: 30px; gap:2px; }
+  .el { border:1px solid #D5DCE4; border-radius:3px; font-size:11.5px; display:flex; align-items:center; justify-content:center; color:#B5BDC7; background:#fff; user-select:none; }
+  .el.has { color:var(--navy); background:#EAF2F8; border-color:#9CC0D8; cursor:pointer; font-weight:600; }
+  .el.var { border:2px solid var(--orange); }
+  .el.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .ptbox { display:flex; gap:22px; align-items:flex-start; flex-wrap:wrap; margin-top:8px; }
+  #ptresult { flex:1; min-width:320px; font-size:13px; max-height:260px; overflow:auto; }
+  .card { border:1px solid var(--line); border-radius:6px; padding:6px 9px; margin:5px 0; display:grid; grid-template-columns: 22px 1fr; gap:2px 8px; }
+  .card .dir { font-size:16px; font-weight:700; }
+  .ptlegend { font-size:11.5px; color:var(--gray); margin-top:6px; }
   @media (max-width: 1000px) { main { grid-template-columns: 1fr; } aside { border-left:0; border-top:1px solid var(--line); max-height:none; } }
 </style>
 </head>
@@ -59,7 +72,15 @@
   <span>문헌 <select id="paper"><option value="">전체</option></select></span>
   <label><input type="checkbox" id="showall"> 관계 없는 concept도 표시</label>
   <input type="search" id="q" placeholder="변수 검색">
+  <button id="savePng" type="button">PNG로 저장</button>
+  <button id="saveSvg" type="button">SVG로 저장</button>
 </div>
+<details id="ptwrap" open>
+  <summary>주기율표로 찾기: 원소를 누르면 그 원소가 들어간 문헌과, 그 원소 함량을 바꿨을 때 보고된 결과가 나옴</summary>
+  <div class="ptbox"><div><div class="ptgrid" id="pt"></div>
+    <div class="ptlegend">파란 칸 = 문헌에 있는 원소 · 주황 테두리 = 함량을 바꾼 비교가 있는 원소 · 여러 개 선택 = 모두 포함한 문헌만</div></div>
+    <div id="ptresult"><span class="hint" style="color:#6B7280">원소를 선택하면 결과가 여기 표시됨. 문헌에 보고된 경향을 모아 보여주는 것이며, 새 조성의 결과를 예측하지는 않음.</span></div></div>
+</details>
 <main>
   <div id="chartwrap"><svg id="chart"></svg></div>
   <aside id="panel">
@@ -92,13 +113,42 @@ fetch("data/graph.json").then(r => r.json()).then(g => {
   const ps = document.getElementById("paper");
   g.papers.slice().sort((a,b)=>a.paper_id.localeCompare(b.paper_id)).forEach(p => { const o=document.createElement("option"); o.value=p.paper_id; o.textContent=`${p.authors} ${p.year}`; ps.appendChild(o); });
   document.querySelectorAll("select, input").forEach(el => el.addEventListener("input", draw));
-  draw(); window.addEventListener("resize", draw);
+  buildPT(); draw(); window.addEventListener("resize", draw);
 });
 
+
+const PT_ROWS = ["H,,,,,,,,,,,,,,,,,He","Li,Be,,,,,,,,,,,B,C,N,O,F,Ne","Na,Mg,,,,,,,,,,,Al,Si,P,S,Cl,Ar","K,Ca,Sc,Ti,V,Cr,Mn,Fe,Co,Ni,Cu,Zn,Ga,Ge,As,Se,Br,Kr","Rb,Sr,Y,Zr,Nb,Mo,Tc,Ru,Rh,Pd,Ag,Cd,In,Sn,Sb,Te,I,Xe","Cs,Ba,La,Hf,Ta,W,Re,Os,Ir,Pt,Au,Hg,Tl,Pb,Bi,Po,At,Rn"];
+const selEl = new Set();
+function papersWithEls() { if (!selEl.size) return null; return new Set(G.papers.filter(p => { const e = new Set((p.elements || "").split(";").filter(Boolean)); return [...selEl].every(x => e.has(x)); }).map(p => p.paper_id)); }
+function buildPT() {
+  const has = new Set(), vr = new Set();
+  G.papers.forEach(p => { (p.elements || "").split(";").filter(Boolean).forEach(e => has.add(e)); (p.varied_elements || "").split(";").filter(Boolean).forEach(e => vr.add(e)); });
+  const pt = document.getElementById("pt"); pt.innerHTML = "";
+  PT_ROWS.forEach((row, r) => row.split(",").forEach((sym, c) => { if (!sym) return; const d = document.createElement("div");
+    d.className = "el" + (has.has(sym) ? " has" : "") + (vr.has(sym) ? " var" : "") + (selEl.has(sym) ? " on" : ""); d.textContent = sym; d.style.gridRow = r + 1; d.style.gridColumn = c + 1;
+    if (has.has(sym)) d.addEventListener("click", () => { selEl.has(sym) ? selEl.delete(sym) : selEl.add(sym); buildPT(); draw(); showPT(); });
+    pt.appendChild(d); }));
+}
+function showPT() {
+  const box = document.getElementById("ptresult");
+  if (!selEl.size) { box.innerHTML = '<span style="color:#6B7280">원소를 선택하면 결과가 여기 표시됨. 문헌에 보고된 경향을 모아 보여주는 것이며, 새 조성의 결과를 예측하지는 않음.</span>'; return; }
+  const ps = papersWithEls(), els = [...selEl];
+  const varied = G.relations.filter(r => { const p = byPaper[r.paper_id]; const v = (p.varied_elements || "").split(";");
+    return ps.has(r.paper_id) && els.some(e => v.includes(e)) && r.inputs.split(";").some(i => byConcept[i.trim()].group === "Composition"); });
+  const D = { increase: ["↑", "#1F6E9C"], decrease: ["↓", "#B03A2E"], non_monotonic: ["∿", "#7A5C8E"], change: ["⇄", "#4F7F6A"] };
+  let h = `<b>선택: ${els.join(", ")}</b> · 포함 문헌 ${ps.size}편 (${[...ps].map(id => byPaper[id].authors.split(" ")[0] + " " + byPaper[id].year).join(", ") || "없음"})`;
+  h += `<div style="margin-top:6px;color:#374151"><b>이 원소 함량을 바꾼 비교 ${varied.length}건</b> (차트도 이 문헌들로 좁혀짐)</div>`;
+  varied.forEach(r => { const [sym, col] = D[r.direction] || ["·", "#6B7280"]; const p = byPaper[r.paper_id];
+    h += `<div class="card"><span class="dir" style="color:${col}">${sym}</span><span><b>${esc(r.inputs.split(";").map(i => byConcept[i.trim()].name_ko).join(" + "))} → ${esc(byConcept[r.output].name_ko)}</b>
+      <span class="badge">${esc(p.authors.split(" ")[0])} ${esc(p.year)}</span> <span style="color:#8A4B00;font-size:12px">함께 바뀐 원소: ${esc((p.varied_elements || "").split(";").join(", "))}</span><br><span style="color:#374151">${esc(r.value_text)}</span> <span style="color:#6B7280">· ${esc(r.locator)}</span></span></div>`; });
+  if (!varied.length) h += `<div style="color:#6B7280;margin-top:4px">이 원소의 함량을 바꾼 비교는 아직 기록에 없음 → 문헌 공백 후보</div>`;
+  box.innerHTML = h;
+}
 function activeEdges() {
   const scope = document.getElementById("scope").value, paper = document.getElementById("paper").value;
   const sems = new Set([...document.querySelectorAll(".sem:checked")].map(x => x.value));
-  return G.edges.filter(e => sems.has(e.semantics) && (!paper || e.paper===paper) &&
+  const pe = papersWithEls();
+  return G.edges.filter(e => sems.has(e.semantics) && (!paper || e.paper===paper) && (!pe || pe.has(e.paper)) &&
     (scope==="all" || (scope==="DED" ? e.scope==="DED" : (e.scope==="theory"||e.scope==="calc"))));
 }
 
@@ -162,6 +212,37 @@ function draw() {
     const rels = [...new Set(edges.filter(e => e.source === selNode || e.target === selNode).map(e => e.rel_id))]; showRels(rels, "node", selNode); draw(); }));
 }
 
+
+function chartSvgText() {
+  const svg = document.getElementById("chart").cloneNode(true);
+  svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  const css = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules].map(r => r.cssText); } catch (e) { return []; } })
+    .filter(t => /^(\.node|\.edge|\.colhead|\.grouphead|svg text|:root)/.test(t)).join("\n");
+  const st = document.createElementNS("http://www.w3.org/2000/svg", "style");
+  st.textContent = css.replace(/var\(--gray\)/g, "#6B7280").replace(/var\(--blue\)/g, "#1F6E9C").replace(/var\(--navy\)/g, "#1B2A57").replace(/var\(--orange\)/g, "#E8962E") + "\nsvg text{font-family:'Noto Sans KR','Malgun Gothic',sans-serif}";
+  svg.insertBefore(st, svg.firstChild);
+  const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  bg.setAttribute("width", "100%"); bg.setAttribute("height", "100%"); bg.setAttribute("fill", "#ffffff");
+  svg.insertBefore(bg, st.nextSibling);
+  const H0 = +svg.getAttribute("height"), ns = "http://www.w3.org/2000/svg"; svg.setAttribute("height", H0 + 46);
+  const items = [["관찰된 연관", "#1F6E9C", ""], ["인과 주장", "#B03A2E", ""], ["메커니즘", "#E8962E", ""], ["계산 예측", "#4F7F6A", "6 4"]];
+  items.forEach(([t, c, d], i) => { const x = 24 + i * 170, y = H0 + 20;
+    const l = document.createElementNS(ns, "line"); l.setAttribute("x1", x); l.setAttribute("x2", x + 34); l.setAttribute("y1", y); l.setAttribute("y2", y); l.setAttribute("stroke", c); l.setAttribute("stroke-width", 3); if (d) l.setAttribute("stroke-dasharray", d); svg.appendChild(l);
+    const tx = document.createElementNS(ns, "text"); tx.setAttribute("x", x + 42); tx.setAttribute("y", y + 4); tx.setAttribute("font-size", "13"); tx.setAttribute("fill", "#374151"); tx.textContent = t; svg.appendChild(tx); });
+  const note = document.createElementNS(ns, "text"); note.setAttribute("x", 24 + 4 * 170); note.setAttribute("y", H0 + 24); note.setAttribute("font-size", "12"); note.setAttribute("fill", "#6B7280");
+  note.textContent = "선 굵기 = 지지 문헌 수 · 점선 = 계산·이론 근거만"; svg.appendChild(note);
+  return new XMLSerializer().serializeToString(svg);
+}
+function download(url, name) { const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+document.getElementById("saveSvg").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([chartSvgText()], { type: "image/svg+xml" })); download(url, "system_chart.svg"); setTimeout(() => URL.revokeObjectURL(url), 2000); });
+document.getElementById("savePng").addEventListener("click", () => {
+  const svgEl = document.getElementById("chart"), w = +svgEl.getAttribute("width"), h = +svgEl.getAttribute("height"), scale = 2;
+  const img = new Image();
+  img.onload = () => { const c = document.createElement("canvas"); c.width = w * scale; c.height = h * scale; const ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+    c.toBlob(b => { const url = URL.createObjectURL(b); download(url, "system_chart.png"); setTimeout(() => URL.revokeObjectURL(url), 2000); }, "image/png"); };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(chartSvgText()); });
 function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
 function showRels(relIds, kind, key) {
   const panel = document.getElementById("panel");

@@ -625,7 +625,9 @@
    "process": "L-DED (LENS)",
    "corpus_role": "core",
    "source_read": "pdf",
-   "status": "시범 추출 10건"
+   "status": "시범 추출 10건",
+   "elements": "Fe;Cr;Ni;Mo;Nb;Mn;Si",
+   "varied_elements": "Ni;Nb;Mo;Fe"
   },
   {
    "paper_id": "Martin2025",
@@ -637,7 +639,9 @@
    "process": "L-DED (wire)",
    "corpus_role": "core",
    "source_read": "pdf",
-   "status": "추출 2건"
+   "status": "추출 2건",
+   "elements": "Fe;Cr;Ni;Mo;Nb;Mn;Si",
+   "varied_elements": "Ni;Fe"
   },
   {
    "paper_id": "Kim2021",
@@ -649,7 +653,9 @@
    "process": "L-DED (LENS)",
    "corpus_role": "core",
    "source_read": "pdf",
-   "status": "추출 3건"
+   "status": "추출 3건",
+   "elements": "Ni;Cr;Fe;Nb;Mo;Ti;Al",
+   "varied_elements": "Ni;Nb;Fe"
   },
   {
    "paper_id": "Tyagi2024",
@@ -661,7 +667,9 @@
    "process": "L-DED (wire)",
    "corpus_role": "core",
    "source_read": "pdf",
-   "status": "추출 1건"
+   "status": "추출 1건",
+   "elements": "Fe;Cr;Ni;Mo;Nb",
+   "varied_elements": "Ni;Fe"
   },
   {
    "paper_id": "Ghanavati2025",
@@ -673,7 +681,9 @@
    "process": "L-DED",
    "corpus_role": "core",
    "source_read": "pdf",
-   "status": "추출 2건"
+   "status": "추출 2건",
+   "elements": "Fe;Cr;Ni;Mo;Nb;Ti;Al",
+   "varied_elements": "Ni;Nb;Fe"
   },
   {
    "paper_id": "Cigir2026",
@@ -685,7 +695,9 @@
    "process": "L-DED (single track)",
    "corpus_role": "core",
    "source_read": "pdf",
-   "status": "추출 2건"
+   "status": "추출 2건",
+   "elements": "Fe;Cr;Ni;Mo;Nb;Ti;Al",
+   "varied_elements": "Ni;Nb;Fe"
   },
   {
    "paper_id": "Ahsan2024",
@@ -697,7 +709,9 @@
    "process": "Arc DED (wire)",
    "corpus_role": "core",
    "source_read": "pdf",
-   "status": "추출 1건"
+   "status": "추출 1건",
+   "elements": "Fe;Cr;Ni;Mo;Nb",
+   "varied_elements": ""
   },
   {
    "paper_id": "Ramakrishnan2025",
@@ -709,7 +723,9 @@
    "process": "L-DED",
    "corpus_role": "core",
    "source_read": "pdf",
-   "status": "추출 2건"
+   "status": "추출 2건",
+   "elements": "Ni;Cr;Co;Mo;W;Ta;Al;Ti;Nb",
+   "varied_elements": "Co;W;Ta;Al;Ti;Nb"
   },
   {
    "paper_id": "Liu2022",
@@ -721,7 +737,9 @@
    "process": "Laser cladding",
    "corpus_role": "core",
    "source_read": "web_summary",
-   "status": "추출 2건 (원문 대조 필요)"
+   "status": "추출 2건 (원문 대조 필요)",
+   "elements": "Ni;Cr;Mo;Nb;Fe",
+   "varied_elements": "Fe"
   },
   {
    "paper_id": "Wei2015",
@@ -733,7 +751,9 @@
    "process": "Laser AM",
    "corpus_role": "principle",
    "source_read": "secondary",
-   "status": "예시 1건 (종설 재수록으로만 확인)"
+   "status": "예시 1건 (종설 재수록으로만 확인)",
+   "elements": "Ni;Cr;Fe;Nb;Mo;Ti;Al",
+   "varied_elements": ""
   },
   {
    "paper_id": "Rappaz1989",
@@ -745,7 +765,9 @@
    "process": "EB welding",
    "corpus_role": "principle",
    "source_read": "pdf",
-   "status": "원리 2건"
+   "status": "원리 2건",
+   "elements": "Fe;Ni;Cr",
+   "varied_elements": ""
   },
   {
    "paper_id": "Hunt1984",
@@ -757,7 +779,9 @@
    "process": "theory",
    "corpus_role": "principle",
    "source_read": "pdf",
-   "status": "원리 1건"
+   "status": "원리 1건",
+   "elements": "",
+   "varied_elements": ""
   },
   {
    "paper_id": "Gaumann2001",
@@ -769,7 +793,9 @@
    "process": "Laser deposition",
    "corpus_role": "principle",
    "source_read": "pdf",
-   "status": "원리 1건"
+   "status": "원리 1건",
+   "elements": "Ni;Co;Cr;W;Al;Ta;Re;Ti;Mo;Hf",
+   "varied_elements": ""
   },
   {
    "paper_id": "Gokcekaya2021",
@@ -781,7 +807,9 @@
    "process": "LPBF",
    "corpus_role": "property_link",
    "source_read": "web_summary",
-   "status": "추출 2건 (원문 대조 필요)"
+   "status": "추출 2건 (원문 대조 필요)",
+   "elements": "Ni;Cr;Fe;Nb;Mo;Ti;Al",
+   "varied_elements": ""
   },
   {
    "paper_id": "Marattukalam2020",
@@ -793,7 +821,9 @@
    "process": "LPBF",
    "corpus_role": "property_link",
    "source_read": "web_summary",
-   "status": "추출 2건 (원문 대조 필요)"
+   "status": "추출 2건 (원문 대조 필요)",
+   "elements": "Fe;Cr;Ni;Mo;Mn;Si",
+   "varied_elements": ""
   },
   {
    "paper_id": "Xue2019",
@@ -805,7 +835,9 @@
    "process": "L-DED",
    "corpus_role": "property_link",
    "source_read": "web_summary",
-   "status": "추출 2건 (원문 대조 필요)"
+   "status": "추출 2건 (원문 대조 필요)",
+   "elements": "Ti;Al;V;B",
+   "varied_elements": "B"
   },
   {
    "paper_id": "Carroll2015",
@@ -817,7 +849,9 @@
    "process": "L-DED",
    "corpus_role": "property_link",
    "source_read": "pdf",
-   "status": "추출 1건"
+   "status": "추출 1건",
+   "elements": "Ti;Al;V",
+   "varied_elements": ""
   },
   {
    "paper_id": "Li2021",
@@ -829,7 +863,9 @@
    "process": "L-DED",
    "corpus_role": "property_link",
    "source_read": "pdf",
-   "status": "추출 1건"
+   "status": "추출 1건",
+   "elements": "Ti;Al;Zr;Mo;V",
+   "varied_elements": ""
   },
   {
    "paper_id": "Weaver2021",
@@ -841,7 +877,9 @@
    "process": "LPBF",
    "corpus_role": "review",
    "source_read": "web_summary",
-   "status": "종설: 관계 기록 대신 해석 근거"
+   "status": "종설: 관계 기록 대신 해석 근거",
+   "elements": "",
+   "varied_elements": ""
   },
   {
    "paper_id": "DebRoy2018",
@@ -853,7 +891,9 @@
    "process": "various",
    "corpus_role": "review",
    "source_read": "pdf",
-   "status": "용융풀 유동 근거 2건"
+   "status": "용융풀 유동 근거 2건",
+   "elements": "",
+   "varied_elements": ""
   }
  ],
  "relations": [
