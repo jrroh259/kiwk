@@ -1,0 +1,52 @@
+concept_id,name_ko,name_en,role,group,unit,how_obtained,definition,record_note,principle
+I-01,레이저 출력 P,Laser power,Input,Processing,W,set,작업면 공급 출력 설정값,DMT 사용 시 층마다 실제 출력이 바뀜,"입열 → 용융풀 크기, dilution"
+I-02,주사 속도 V,Scan speed,Input,Processing,mm/s,set,열원 이동 속도,mm/min 혼용,R = V cos θ
+I-03,분말 공급량,Powder feed rate,Input,Processing,g/min,set,단위 시간당 공급 질량,포집 효율 별도 보고,"층 높이, dilution"
+I-04,빔 직경 d,Beam diameter,Input,Processing,mm,set,작업면 빔 지름,1/e² vs FWHM,에너지 밀도
+I-05,에너지 밀도,Energy density,Input,Processing,J/mm²,computed,입열 지표 (식을 함께 기록),정의가 여러 개,"G, R, dilution으로 풀어서 연결"
+I-06,주사 전략,Scan strategy,Input,Processing,—,set,"주사 방향, 해치 간격, 층간 회전각",표기법 다양,층마다 열류 방향 변화 → 경쟁 성장
+I-07,예열·층간 온도,Interpass temperature,Input,Processing,°C,measured,다음 층 시작 시점 온도,측정 위치,"G 감소, 열 이력"
+I-08,높이 제어 (DMT),Height control,Input,Processing,—,set,자동 출력 보정 사용 여부,대부분 미보고,열 조건과 dilution의 결합 원인
+I-09,분말 조성,Powder composition,Input,Composition,wt%,set,공급 분말 명목 조성 (첨가 원소 포함),명목 vs 분석값,dilution의 기준 조성
+I-10,기판 조성,Substrate composition,Input,Composition,wt%,set,기판 명목 조성,명목 vs 분석값,dilution의 기준 조성
+I-11,기판 결정 상태,Substrate crystal state,Input,Composition,—,measured,"단결정/다결정, 방위, 결정 구조",기판 방위 미보고 많음,epitaxy의 출발점
+I-12,분말 혼합비 (경사 조성),Powder blend ratio,Input,Composition,%,set,층별 A:B 공급 비,실제 증착 조성과 다름,목표 조성 경로
+I-13,층간 휴지 시간,Interlayer dwell,Input,Processing,s,set,층 사이 대기 시간 (연속 vs 간헐),휴지 중 냉각 온도 함께 기록,"열 축적, 용융선 아래 G/R"
+I-14,후처리 (HIP·열처리),Post-processing,Input,Processing,—,set,"HIP, 용체화, 시효 조건",온도·압력·시간,"재결정, texture 약화"
+I-15,하중 방향,Loading direction,Input,Testing,°,set,시험 하중과 BD 사이 각 (시험 조건 Ω로도 사용),시편 채취 위치,Schmid·Taylor factor
+S-01,용융풀 깊이·폭,Melt pool depth/width,Intermediate,Thermal,μm,measured,단면 융합선 기준 깊이와 폭,깊이 기준면,"경계 곡률 → 법선 분포, 열 모델 보정"
+S-02,용융풀 길이·꼬리 형상,Melt pool length,Intermediate,Thermal,μm,measured,종단면·표면에서 본 길이,측정 방법,θ 분포
+S-03,경계 법선 각 θ,Boundary normal angle,Intermediate,Thermal,°,measured,경계 법선과 이동 방향 사이 각,2D 단면 한정,R = V cos θ
+S-04,온도구배 G,Thermal gradient,Intermediate,Thermal,K/m,computed,계면 법선 방향 온도 기울기,직접 측정 불가 → 모델과 보정 근거 기록,"G/R → 응고 형태, CET"
+S-05,성장 속도 R,Growth rate,Intermediate,Thermal,m/s,computed,계면 법선 방향 전진 속도,계산 위치,V_tip = R / cos ψ
+S-06,냉각 속도 G·R,Cooling rate,Intermediate,Thermal,K/s,computed,계면 냉각 속도,경험식 계수,조직 크기
+S-23,용융풀 유동 (Marangoni),Melt pool flow,Intermediate,Thermal,m/s,computed,"표면장력 구배 유동장, dσ/dT 부호","CFD 모델 종류, 표면 활성 원소","용융풀 모양, 혼합, G 방향"
+S-07,Dilution D,Dilution,Intermediate,Composition,%,measured,기본: 조성 기준 (c_dep − c_A)/(c_B − c_A),조성 기준 vs 면적비 기준 구분,용융풀 조성 이동
+S-08,국부 조성,Local composition,Intermediate,Composition,wt%,measured,위치별 실측 조성,"분석 위치, 스팟 크기","m, k, ΔT₀ 입력"
+S-09,조성 불균일,Compositional inhomogeneity,Intermediate,Composition,—,measured,용융풀 안 미혼합 영역,보고 형식 다양,Marangoni 혼합 vs 응고 시간
+M-01,액상선 기울기 m,Liquidus slope,Intermediate,Solidification,K/wt%,computed,∂T_L/∂c,다성분은 원소별,"Q, ΔT₀"
+M-02,분배계수 k,Partition coefficient,Intermediate,Solidification,—,computed,c_S/c_L,온도 의존,"편석, ΔT₀"
+M-03,응고 온도 구간 ΔT₀,Freezing range,Intermediate,Solidification,K,computed,평형 고–액 온도 구간,평형 vs Scheil,조성적 과냉 크기
+M-04,성장 제한 인자 Q,Growth restriction factor,Intermediate,Solidification,K,computed,"Σ m_i c0,i (k_i − 1)",다성분 합산 방식,등축정 → CET
+M-05,조성적 과냉 지표,Constitutional undercooling,Intermediate,Solidification,—,computed,(G/R)·D_L/ΔT₀,D_L 출처,평면/셀/수지상
+M-06,계면 에너지 이방성 ε,Interface anisotropy,Intermediate,Solidification,—,computed,고–액 계면 에너지 방향 의존성,조성 의존 데이터 적음,쉬운 성장 방향
+M-07,핵생성 자리 밀도,Nucleation site density,Intermediate,Solidification,m⁻³,computed,등축정 핵생성 자리와 필요 과냉,보정 변수로 쓰임,CET
+M-08,기판–증착층 결정 관계,Substrate–deposit relation,Intermediate,Solidification,%,computed,"결정 구조 동일 여부, 격자 불일치",계면 상 생성 여부,epitaxy 유지/단절
+M-09,어긋남 각 ψ,Misorientation angle,Intermediate,Solidification,°,computed,열류 방향과 <100> 사이 각,2D 단면 한정,경쟁 성장
+M-10,수지상 끝 과냉,Dendrite tip undercooling,Intermediate,Solidification,K,computed,수지상 끝 앞 과냉,모델 종류,과냉 낮은 쪽이 경쟁에서 이김
+S-21,1차 응고상,Primary solidification phase,Intermediate,Solidification,—,measured,FCC / BCC 등 먼저 응고하는 상,계산(액상선) vs 측정(XRD) 구분,조성 · 속도 경쟁
+S-10,응고 형태,Solidification morphology,Intermediate,Microstructure,—,measured,평면/셀/수지상,분류 기준,G/R
+S-11,1차 수지상 간격 λ1,PDAS,Intermediate,Microstructure,μm,measured,셀·수지상 사이 거리,측정 방향,"냉각 속도 역산, G·R 교차 확인"
+S-12,등축정 분율·CET,Equiaxed fraction / CET,Intermediate,Microstructure,%,measured,"등축정 면적 분율, 전환 위치",등축 판정 기준,CET
+S-13,결정립 크기·종횡비,Grain size / aspect ratio,Intermediate,Microstructure,μm,measured,EBSD 결정립 크기와 종횡비,경계각 기준 (보통 15°),경쟁 성장 결과
+S-14,성장 방향 전환 위치,Growth direction switch,Intermediate,Microstructure,—,measured,측면 가지로 <100>을 바꾼 위치,보고가 드묾,약 30° 기준 (Pham 2020)
+S-15,Texture 세기,Texture intensity,Intermediate,Microstructure,MUD,measured,기본: 극점도·IPF 최대. ODF 최대는 따로 기록,"지표 종류, 스텝, 결정립 수",선택 규칙의 누적 결과
+S-16,주요 texture 성분,Texture components,Intermediate,Microstructure,—,measured,"<100>//BD, <110>//BD, Cube, Goss 등",기준 축 (BD / 주사 방향),선택 규칙의 결과
+S-17,상 구성,Phase constitution,Intermediate,Microstructure,vol%,measured,"Laves, σ, 탄화물, δ 페라이트 등",검출 한계,"편석, 균열"
+S-18,미세 편석,Microsegregation,Intermediate,Microstructure,—,measured,수지상 사이 용질 농축,분석 위치,k
+S-19,결정립계 상,Grain boundary phase,Intermediate,Microstructure,—,measured,"결정립계 α, 결정립계 석출물 등",연속성 기록,연성 이방성
+S-22,균열·기공,Cracks / pores,Intermediate,Defect,mm/mm²,measured,"균열 밀도·길이, 기공률","측정 면적, CT/단면","응고 구간, 상, 액막"
+O-01,방향별 강도,Directional strength,Output,Property,MPa,measured,BD 대비 방향별 항복·인장 강도,시편 채취 방향,texture → 이방성
+O-02,연신율,Elongation,Output,Property,%,measured,파단 연신율,표점 거리,"texture, 결함"
+O-03,경도,Hardness,Output,Property,HV,measured,높이별 경도,"하중, 유지 시간","조성 경로, 상, 결함"
+O-05,탄성계수,Young's modulus,Output,Property,GPa,measured,방향별 탄성계수,측정 방법 (인장/초음파),결정 이방성

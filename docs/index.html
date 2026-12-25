@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DED 용융풀 응고 System Chart</title>
+<style>
+  :root { --navy:#1B2A57; --blue:#1F6E9C; --orange:#E8962E; --green:#4F7F6A; --purple:#7A5C8E; --gray:#6B7280; --line:#D5DCE4; --bg:#F6F8FA; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif; color:#222; background:#fff; }
+  header { border-top:5px solid var(--orange); padding:14px 24px 10px; display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:21px; color:var(--navy); }
+  header .meta { color:var(--gray); font-size:13px; }
+  .bar { display:flex; gap:16px; flex-wrap:wrap; align-items:center; padding:8px 24px; background:var(--bg); border-bottom:1px solid var(--line); font-size:13px; }
+  .bar label { display:inline-flex; align-items:center; gap:4px; cursor:pointer; }
+  .bar select, .bar input[type=search] { font:inherit; padding:3px 6px; border:1px solid var(--line); border-radius:4px; }
+  .sw { display:inline-block; width:18px; height:0; border-top:3px solid; vertical-align:middle; }
+  main { display:grid; grid-template-columns: minmax(0,1fr) 380px; min-height: calc(100vh - 110px); }
+  #chartwrap { overflow:auto; position:relative; }
+  svg text { font-family: inherit; }
+  aside { border-left:1px solid var(--line); padding:16px 18px; overflow:auto; max-height: calc(100vh - 110px); font-size:13.5px; }
+  aside h2 { font-size:16px; color:var(--navy); margin:0 0 6px; }
+  aside .hint { color:var(--gray); }
+  .rec { border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin:10px 0; }
+  .rec .top { display:flex; justify-content:space-between; gap:8px; font-weight:600; color:var(--navy); }
+  .rec dl { display:grid; grid-template-columns: 86px 1fr; gap:3px 8px; margin:8px 0 0; }
+  .rec dt { color:var(--gray); } .rec dd { margin:0; }
+  .badge { font-size:11px; padding:1px 6px; border-radius:10px; background:#EEF2F6; color:#374151; white-space:nowrap; }
+  .badge.warn { background:#FFF1DC; color:#8A4B00; }
+  .badge.ok { background:#E3F1EA; color:#24563F; }
+  table.obs { border-collapse:collapse; width:100%; margin-top:6px; font-size:12.5px; }
+  table.obs td, table.obs th { border:1px solid var(--line); padding:3px 5px; text-align:left; }
+  a { color:var(--blue); }
+  .node rect { fill:#EAF2F8; stroke:var(--blue); stroke-width:1.2; rx:4; }
+  .node.dim rect { fill:#F7F8FA; stroke:#C9D1DA; } .node.dim text { fill:#9AA3AE; }
+  .node.sel rect { stroke:var(--orange); stroke-width:2.5; }
+  .node text { font-size:12px; fill:var(--navy); font-weight:600; pointer-events:none; }
+  .node { cursor:pointer; }
+  .edge { fill:none; cursor:pointer; opacity:.85; }
+  .edge:hover, .edge.sel { opacity:1; stroke-width:4 !important; }
+  .colhead { font-size:11px; font-weight:700; fill:var(--gray); letter-spacing:.06em; }
+  .grouphead { font-size:11px; fill:var(--gray); }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; } aside { border-left:0; border-top:1px solid var(--line); max-height:none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>DED 용융풀 응고 · 결정 선택 System Chart</h1>
+  <span class="meta" id="meta"></span>
+</header>
+<div class="bar">
+  <span>공정 범위
+    <select id="scope"><option value="all">전체</option><option value="DED">DED만</option><option value="theory">원리·계산만</option></select></span>
+  <span>관계 의미:
+    <label><input type="checkbox" class="sem" value="observed_association" checked><span class="sw" style="border-color:#1F6E9C"></span>관찰된 연관</label>
+    <label><input type="checkbox" class="sem" value="causal_claim" checked><span class="sw" style="border-color:#B03A2E"></span>인과 주장</label>
+    <label><input type="checkbox" class="sem" value="mechanism" checked><span class="sw" style="border-color:#E8962E"></span>메커니즘</label>
+    <label><input type="checkbox" class="sem" value="computational_prediction" checked><span class="sw" style="border-color:#4F7F6A;border-top-style:dashed"></span>계산 예측</label></span>
+  <span>문헌 <select id="paper"><option value="">전체</option></select></span>
+  <label><input type="checkbox" id="showall"> 관계 없는 concept도 표시</label>
+  <input type="search" id="q" placeholder="변수 검색">
+</div>
+<main>
+  <div id="chartwrap"><svg id="chart"></svg></div>
+  <aside id="panel">
+    <h2>사용법</h2>
+    <p class="hint">선을 누르면 그 관계를 보고한 문헌, 시편, 값, 원문 위치가 나옴. 박스를 누르면 그 변수에 들어오고 나가는 관계를 모두 보여줌.</p>
+    <p class="hint">선 굵기 = 지지 문헌 수. 회색 점선 테두리 = 원문을 아직 PDF로 확인하지 않은 기록 포함.</p>
+    <p class="hint">역할 정의는 MatDREAMs를 따름: Input = 설계자가 고르는 조성·공정, Intermediate = 공정 중·후의 상태(용융풀 열·응고, 조직, 결함), Output = 물성.</p>
+  </aside>
+</main>
+<script>
+const SEM_COLOR = { observed_association:"#1F6E9C", causal_claim:"#B03A2E", mechanism:"#E8962E", computational_prediction:"#4F7F6A" };
+const SEM_KO = { observed_association:"관찰된 연관", causal_claim:"인과 주장", mechanism:"메커니즘", computational_prediction:"계산 예측" };
+const EVI_KO = { measured:"측정", computed:"계산", "measured+computed":"측정+계산", theory:"이론" };
+const READ_KO = { pdf:"원문 확인", web_summary:"웹 요약만", secondary:"재수록만", metadata:"서지만" };
+const COLS = [
+  { key:"in", title:"INPUT", test:c => c.role==="Input" },
+  { key:"s1", title:"INTERMEDIATE · 용융풀 열·조성 상태", test:c => c.role==="Intermediate" && (c.group==="Thermal"||c.group==="Composition") },
+  { key:"s2", title:"INTERMEDIATE · 응고·조직·결함", test:c => c.role==="Intermediate" && !(c.group==="Thermal"||c.group==="Composition") },
+  { key:"out", title:"OUTPUT", test:c => c.role==="Output" },
+];
+const GROUP_ORDER = ["Composition","Processing","Testing","Thermal","Solidification","Microstructure","Defect","Property"];
+const GROUP_KO = { Composition:"조성", Processing:"공정", Testing:"시험 조건", Thermal:"열", Solidification:"응고 기술자", Microstructure:"미세조직", Defect:"결함", Property:"물성" };
+let G, byConcept, byPaper, byRel, selEdge=null, selNode=null;
+
+fetch("data/graph.json").then(r => r.json()).then(g => {
+  G = g; byConcept = Object.fromEntries(g.concepts.map(c => [c.concept_id, c]));
+  byPaper = Object.fromEntries(g.papers.map(p => [p.paper_id, p]));
+  byRel = Object.fromEntries(g.relations.map(r => [r.rel_id, r]));
+  document.getElementById("meta").textContent = `문헌 ${g.papers.length}편 · 관계 ${g.relations.length}건 · 빌드 ${g.built}`;
+  const ps = document.getElementById("paper");
+  g.papers.slice().sort((a,b)=>a.paper_id.localeCompare(b.paper_id)).forEach(p => { const o=document.createElement("option"); o.value=p.paper_id; o.textContent=`${p.authors} ${p.year}`; ps.appendChild(o); });
+  document.querySelectorAll("select, input").forEach(el => el.addEventListener("input", draw));
+  draw(); window.addEventListener("resize", draw);
+});
+
+function activeEdges() {
+  const scope = document.getElementById("scope").value, paper = document.getElementById("paper").value;
+  const sems = new Set([...document.querySelectorAll(".sem:checked")].map(x => x.value));
+  return G.edges.filter(e => sems.has(e.semantics) && (!paper || e.paper===paper) &&
+    (scope==="all" || (scope==="DED" ? e.scope==="DED" : (e.scope==="theory"||e.scope==="calc"))));
+}
+
+function draw() {
+  const edges = activeEdges();
+  const used = new Set(edges.flatMap(e => [e.source, e.target]));
+  const showAll = document.getElementById("showall").checked;
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const wrap = document.getElementById("chartwrap");
+  const W = Math.max(wrap.clientWidth - 10, 900), colW = 200, nodeH = 30, gapY = 8;
+  const xs = COLS.map((_, i) => 24 + i * (W - 48 - colW) / (COLS.length - 1));
+  const pos = {}; let maxY = 0;
+  COLS.forEach((col, ci) => {
+    let y = 52;
+    const cs = G.concepts.filter(c => col.test(c) && (showAll || used.has(c.concept_id)))
+      .sort((a,b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group) || a.concept_id.localeCompare(b.concept_id));
+    let lastGroup = null;
+    cs.forEach(c => {
+      if (c.group !== lastGroup) { y += lastGroup ? 12 : 0; pos["__g_"+ci+"_"+c.group] = { x: xs[ci], y, group: c.group }; y += 16; lastGroup = c.group; }
+      pos[c.concept_id] = { x: xs[ci], y, w: colW, h: nodeH, c }; y += nodeH + gapY;
+    });
+    maxY = Math.max(maxY, y);
+  });
+  const svg = document.getElementById("chart");
+  svg.setAttribute("width", W); svg.setAttribute("height", maxY + 30);
+  let h = "";
+  COLS.forEach((col, ci) => { h += `<text class="colhead" x="${xs[ci]}" y="28">${col.title}</text>`; });
+  for (const k in pos) if (k.startsWith("__g_")) { const g = pos[k]; h += `<text class="grouphead" x="${g.x}" y="${g.y + 11}">${GROUP_KO[g.group]}</text>`; }
+  // aggregate edges per concept pair
+  const agg = {};
+  edges.forEach(e => { if (!pos[e.source] || !pos[e.target]) return; const k = e.source + ">" + e.target; (agg[k] = agg[k] || []).push(e); });
+  const colOf = id => COLS.findIndex(col => col.test(byConcept[id]));
+  let edgeSvg = "";
+  Object.entries(agg).forEach(([k, es]) => {
+    const [s, t] = k.split(">"); const a = pos[s], b = pos[t];
+    const papers = new Set(es.map(e => e.paper));
+    const semCount = {}; es.forEach(e => semCount[e.semantics] = (semCount[e.semantics]||0) + 1);
+    const sem = Object.entries(semCount).sort((x,y)=>y[1]-x[1])[0][0];
+    const dashed = es.every(e => e.evidence === "computed" || e.evidence === "theory");
+    const wdt = 1.4 + 1.2 * (papers.size - 1);
+    let d;
+    if (colOf(s) === colOf(t)) { const x = a.x + a.w, y1 = a.y + a.h/2, y2 = b.y + b.h/2, bend = 28 + Math.min(40, Math.abs(y2-y1)/6);
+      d = `M${x},${y1} C${x+bend},${y1} ${x+bend},${y2} ${x+2},${y2}`; }
+    else if (colOf(s) < colOf(t)) { const x1 = a.x + a.w, y1 = a.y + a.h/2, x2 = b.x - 2, y2 = b.y + b.h/2, mx = (x1+x2)/2;
+      d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`; }
+    else { const x1 = a.x, y1 = a.y + a.h/2, x2 = b.x + b.w + 2, y2 = b.y + b.h/2, mx = (x1+x2)/2;
+      d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`; }
+    const isSel = selEdge === k || (selNode && (s === selNode || t === selNode));
+    edgeSvg += `<path class="edge${isSel?" sel":""}" data-k="${k}" d="${d}" stroke="${SEM_COLOR[sem]}" stroke-width="${wdt}" ${dashed?'stroke-dasharray="6 4"':''} marker-end="url(#ar_${sem})"><title>${byConcept[s].name_ko} → ${byConcept[t].name_ko} (${papers.size}편)</title></path>`;
+  });
+  let defs = "<defs>" + Object.entries(SEM_COLOR).map(([k,c]) => `<marker id="ar_${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join("") + "</defs>";
+  let nodeSvg = "";
+  for (const id in pos) { const p = pos[id]; if (!p.c) continue;
+    const dim = (!used.has(id)) || (q && !(p.c.name_ko + " " + p.c.name_en + " " + id).toLowerCase().includes(q));
+    const label = p.c.name_ko.length > 16 ? p.c.name_ko.slice(0, 15) + "…" : p.c.name_ko;
+    nodeSvg += `<g class="node${dim?" dim":""}${selNode===id?" sel":""}" data-id="${id}"><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}"/><text x="${p.x+10}" y="${p.y+19}">${label}</text><title>${id} ${p.c.name_ko} (${p.c.name_en})</title></g>`;
+  }
+  svg.innerHTML = defs + h + edgeSvg + nodeSvg;
+  svg.querySelectorAll(".edge").forEach(el => el.addEventListener("click", () => { selEdge = el.dataset.k; selNode = null; showRels(agg[selEdge].map(e => e.rel_id), "edge", selEdge); draw(); }));
+  svg.querySelectorAll(".node").forEach(el => el.addEventListener("click", () => { selNode = el.dataset.id; selEdge = null;
+    const rels = [...new Set(edges.filter(e => e.source === selNode || e.target === selNode).map(e => e.rel_id))]; showRels(rels, "node", selNode); draw(); }));
+}
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
+function showRels(relIds, kind, key) {
+  const panel = document.getElementById("panel");
+  let title;
+  if (kind === "edge") { const [s,t] = key.split(">"); title = `${esc(byConcept[s].name_ko)} → ${esc(byConcept[t].name_ko)}`; }
+  else { const c = byConcept[key]; title = `${esc(c.name_ko)} <span class="badge">${esc(c.role)} · ${esc(GROUP_KO[c.group])}</span>`;
+    title += `<p class="hint" style="font-weight:400">${esc(c.definition)}${c.unit && c.unit!=="—" ? " ("+esc(c.unit)+")" : ""}. 기록할 것: ${esc(c.record_note)}. 원리: ${esc(c.principle)}</p>`; }
+  let h = `<h2>${title}</h2><p class="hint">관계 ${relIds.length}건</p>`;
+  relIds.forEach(id => { const r = byRel[id], p = byPaper[r.paper_id];
+    const ins = r.inputs.split(";").map(x => byConcept[x.trim()].name_ko).join(" + ");
+    const read = `<span class="badge ${p.source_read==="pdf"?"ok":"warn"}">${READ_KO[p.source_read]}</span>`;
+    h += `<div class="rec"><div class="top"><span>${esc(r.rel_id)}</span><span>${read} <span class="badge">${esc(r.review_status)}</span></span></div>
+      <dl><dt>문헌</dt><dd><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.authors)} ${esc(p.year)}</a> · ${esc(p.process)}</dd>
+      <dt>관계</dt><dd>${esc(ins)} → ${esc(byConcept[r.output].name_ko)} (${esc(r.direction)})</dd>
+      <dt>의미·근거</dt><dd>${SEM_KO[r.semantics]} · ${EVI_KO[r.evidence]}${r.joint==="true" ? ' · <span class="badge warn">결합 비교</span>' : ""}</dd>
+      <dt>시편</dt><dd>${esc(r.specimen)}</dd>
+      <dt>비교 기준</dt><dd>${esc(r.baseline)}</dd>
+      <dt>함께 바뀐 것</dt><dd>${esc(r.co_varied)}</dd>
+      <dt>값</dt><dd>${esc(r.value_text)}</dd>
+      <dt>메커니즘</dt><dd>${esc(r.mechanism_text)} <span class="badge">${esc(r.mechanism_level)}</span></dd>
+      <dt>원문 위치</dt><dd>${esc(r.locator)}</dd></dl>`;
+    if (r.observations.length) { h += `<table class="obs"><tr><th>시편</th><th>물리량</th><th>값</th><th>위치</th></tr>` +
+      r.observations.map(o => `<tr><td>${esc(o.specimen)}</td><td>${esc(o.quantity)}</td><td>${esc(o.value)} ${esc(o.unit)}${o.value_kind==="figure_read" ? ' <span class="badge warn">그림 판독</span>' : ""}</td><td>${esc(o.locator)}</td></tr>`).join("") + `</table>`; }
+    h += `</div>`; });
+  panel.innerHTML = h;
+}
+</script>
+</body>
+</html>

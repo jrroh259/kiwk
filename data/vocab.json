@@ -1,0 +1,14 @@
+{
+  "role": ["Input", "Intermediate", "Output"],
+  "group": ["Composition", "Processing", "Testing", "Thermal", "Solidification", "Microstructure", "Defect", "Property"],
+  "how_obtained": ["set", "measured", "computed"],
+  "source_read": ["pdf", "web_summary", "secondary", "metadata"],
+  "corpus_role": ["core", "principle", "property_link", "review", "expansion"],
+  "process_scope": ["DED", "PBF", "AM", "calc", "theory"],
+  "direction": ["increase", "decrease", "non_monotonic", "change", "no_change", "equation", "교대 성장 ±45°"],
+  "evidence": ["measured", "computed", "measured+computed", "theory"],
+  "semantics": ["observed_association", "causal_claim", "mechanism", "computational_prediction"],
+  "mechanism_level": ["direct", "computed", "computed+observed", "author_inference", "theory", "none"],
+  "review_status": ["approve", "correct", "unresolved", "reject"],
+  "value_kind": ["table", "text", "figure_label", "figure_read"]
+}

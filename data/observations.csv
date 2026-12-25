@@ -1,0 +1,29 @@
+obs_id,rel_id,specimen,quantity,value,unit,value_kind,locator
+Pan-01-o1,Pan-01,"25% IN625, AD",극점도 최대,6.06,MUD,figure_label,Fig. 8
+Pan-01-o2,Pan-01,"50% IN625, AD",극점도 최대,9.99,MUD,figure_label,Fig. 8
+Pan-01-o3,Pan-01,"75% IN625, AD",극점도 최대,18.53,MUD,figure_label,Fig. 8
+Pan-01-o4,Pan-01,"100% IN625, AD",극점도 최대,25.94,MUD,figure_label,Fig. 8
+Pan-01-o5,Pan-01,"100% IN625, AD",ODF 최대 (본문),42.2,MUD,text,본문 p.8–10
+Pan-03-o1,Pan-03,25% IN625,결정립 크기,36.3,μm,text,p.8–10
+Pan-03-o2,Pan-03,100% IN625,결정립 크기,67.8,μm,text,p.8–10
+Pan-05-o1,Pan-05,Type-2 계면,Ni,38.93,wt%,table,Table 4
+Pan-05-o2,Pan-05,Type-1 계면,Ni,34.27,wt%,table,Table 4
+Pan-09-o1,Pan-09,"100% IN625, HIP",극점도 최대,11.0,MUD,figure_label,Fig. 11
+Kim-02-o1,Kim-02,25 wt% IN718,경도 최소,178.9,HV0.5,text,Fig. 8a 설명
+Kim-03-o1,Kim-03,결함 구간 제외,경도 최소,200.1,HV0.5,text,본문
+Martin-01-o1,Martin-01,"900 W, 1층",Ni,28,wt%,figure_read,Fig. 4a
+Martin-01-o2,Martin-01,"780 W, 1층",Ni,16,wt%,figure_read,Fig. 4b
+Martin-02-o1,Martin-02,"900 W, 2층",1차상 전이 속도,2e-3,m/s,text,Fig. 13 설명
+Ramakrishnan-01-o1,Ramakrishnan-01,대부분 층,G,5e4,K/m,text,결론
+Gokcekaya-01-o1,Gokcekaya-01,CLM,YS / UTS / El,571 / 1012 / 23.5,MPa / MPa / %,table,Table 1
+Gokcekaya-01-o2,Gokcekaya-01,SCM,YS / UTS / El,557 / 957 / 20.2,MPa / MPa / %,table,Table 1
+Gokcekaya-01-o3,Gokcekaya-01,PCM,YS / UTS / El,652 / 1032 / 11.6,MPa / MPa / %,table,Table 1
+Gokcekaya-02-o1,Gokcekaya-02,CLM 35°,YS,782,MPa,table,Table 3
+Marattukalam-01-o1,Marattukalam-01,Z-scan <100>,El,26,%,table,Table 1
+Marattukalam-01-o2,Marattukalam-01,Y-scan <110>,El,42,%,table,Table 1
+Marattukalam-02-o1,Marattukalam-02,Z / Y / Rot,E,129 / 167 / 193,GPa,table,Table 1
+Xue-01-o1,Xue-01,B 0,prior β 크기,577,μm,text,Section 3.1
+Xue-01-o2,Xue-01,B 0.08 wt%,prior β 크기,35,μm,text,Section 3.1
+Xue-02-o1,Xue-02,B 0.25 wt%,YS 이방성,2.45,%,text,Section 3.4
+Carroll-01-o1,Carroll-01,longitudinal / build,El,11 / 14,%,table,Table 2
+Li-01-o1,Li-01,VD / HD / OD,YS,899.7 / 937.3 / 1016.7,MPa,table,Table 5
