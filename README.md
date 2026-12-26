@@ -9,6 +9,16 @@ DED(directed energy deposition)에서 **조성·공정 → 용융풀 열·응고
 
 LLM 자동 추출은 쓰지 않고, 사람이 원문을 읽고 CSV에 기록함.
 
+## 차트 미리보기
+
+DED 실험 문헌만 남긴 통합 차트 (선 굵기 = 지지 문헌 수):
+
+![DED system chart](docs/images/system_chart_DED.png)
+
+전체 (원리·계산 문헌 포함): [docs/images/system_chart.png](docs/images/system_chart.png)
+
+이미지는 `docs/chart_offline.html`의 **PNG로 저장** 버튼으로 새로 만들어 `docs/images/`에 덮어 올리면 갱신됨.
+
 ## 구성
 
 ```
@@ -21,6 +31,7 @@ data/
 scripts/
   validate.py       ID 중복, 없는 참조, 허용되지 않은 값 검사
   build.py          docs/data/graph.json과 reports/*.md 생성
+  bundle.py         검사 + 빌드 후 GitHub에 올릴 파일을 github_upload.zip으로 묶음
 docs/
   index.html        인터랙티브 차트 (GitHub Pages로 공개)
 reports/
@@ -51,6 +62,7 @@ reports/
 ```bash
 python scripts/validate.py   # 오류가 0이어야 함
 python scripts/build.py      # 차트 데이터와 보고서 갱신
+python scripts/bundle.py     # 위 두 단계 + 업로드용 github_upload.zip 생성
 ```
 
 6. **확인과 반영:** `reports/todo.md`를 확인한 뒤 commit, push.
@@ -59,12 +71,12 @@ CSV는 Excel이나 Google Sheets로 편집해도 됨. 저장할 때 **UTF-8 CSV*
 
 ## 차트 보기
 
-- **로컬:**
+- **가장 쉬운 방법:** `docs/chart_offline.html`을 더블클릭 (데이터가 파일 안에 들어 있어 서버가 필요 없음. `build.py`를 돌릴 때마다 갱신)
+- **로컬 서버:**
   - `python -m http.server -d docs 8000`을 실행
   - 브라우저에서 http://localhost:8000 을 염
-- **GitHub Pages:**
-  - 저장소 Settings → Pages → Source를 **GitHub Actions**로 설정
-  - push할 때마다 `.github/workflows/pages.yml`이 검사·빌드 후 차트를 게시함
+- **GitHub Actions:** 파일을 올릴 때마다 `.github/workflows/check.yml`이 `validate.py`와 `build.py`를 돌려 데이터 오류를 검사함 (결과는 Actions 탭)
+- **웹 공개 (선택):** 저장소를 Public으로 바꾸면 GitHub Pages로 `docs/`를 무료 게시할 수 있음. 그때 게시용 설정 파일을 추가
 
 ## 기록 원칙
 
@@ -79,3 +91,9 @@ CSV는 Excel이나 Google Sheets로 편집해도 됨. 저장할 때 **UTF-8 CSV*
 - 권민 (2026). MatDREAMs, 재료종합실험 졸업논문, 서울대학교.
 - Liu, Q. et al. (2025). Scripta Mater. 267, 116815. doi:10.1016/j.scriptamat.2025.116815
 - Liu, Q. et al. (2025). Acta Mater. 297, 121307. doi:10.1016/j.actamat.2025.121307
+
+## 차트 읽는 법
+
+- 단계(INPUT → INTERMEDIATE ① → INTERMEDIATE ② → OUTPUT)마다 패널로 묶음.
+- 한 단계를 건너뛰는 관계는 가운데 패널을 지나지 않고 패널 위·아래의 우회 통로로 돌아감.
+- 주기율표의 주황 실선 = 그 원소 함량을 바꾼 비교가 기록됨, 주황 점선 = 함량이 공정·위치와 함께만 바뀌어 원소 효과가 분리되지 않음.

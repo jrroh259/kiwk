@@ -24,4 +24,4 @@ build.py를 돌릴 때마다 다시 만들어짐. 위에서부터 처리.
 
 ## 4. 검토
 
-- [ ] 검토 상태 unresolved: 41 / 41건. 원문과 대조한 뒤 approve / correct / reject로 바꾸기
+- [ ] 검토 상태 unresolved: 61 / 61건. 원문과 대조한 뒤 approve / correct / reject로 바꾸기

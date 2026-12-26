@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DED 용융풀 응고 System Chart</title>
 <style>
@@ -37,8 +38,11 @@
   .node.sel rect { stroke:var(--orange); stroke-width:2.5; }
   .node text { font-size:12px; fill:var(--navy); font-weight:600; pointer-events:none; }
   .node { cursor:pointer; }
-  .edge { fill:none; cursor:pointer; opacity:.85; }
-  .edge:hover, .edge.sel { opacity:1; stroke-width:4 !important; }
+  .edge { cursor:pointer; opacity:.85; }
+  .edge .ev { fill:none; } .edge .hit { fill:none; stroke:transparent; stroke-width:12; }
+  .edge:hover { opacity:1; } .edge:hover .ev, .edge.sel .ev { stroke-width:3.5px; }
+  #chart.hassel .edge:not(.sel) { opacity:.1; } #chart.hassel .edge.sel { opacity:1; }
+  #chart.hassel .node:not(.sel):not(.rel) { opacity:.45; }
   .colhead { font-size:11px; font-weight:700; fill:var(--gray); letter-spacing:.06em; }
   .grouphead { font-size:11px; fill:var(--gray); }
   #ptwrap { border-bottom:1px solid var(--line); padding:8px 24px 12px; }
@@ -47,6 +51,7 @@
   .el { border:1px solid #D5DCE4; border-radius:3px; font-size:11.5px; display:flex; align-items:center; justify-content:center; color:#B5BDC7; background:#fff; user-select:none; }
   .el.has { color:var(--navy); background:#EAF2F8; border-color:#9CC0D8; cursor:pointer; font-weight:600; }
   .el.var { border:2px solid var(--orange); }
+  .el.joint { border:2px dashed #E8B66E; }
   .el.on { background:var(--navy); color:#fff; border-color:var(--navy); }
   .ptbox { display:flex; gap:22px; align-items:flex-start; flex-wrap:wrap; margin-top:8px; }
   #ptresult { flex:1; min-width:320px; font-size:13px; max-height:260px; overflow:auto; }
@@ -78,7 +83,7 @@
 <details id="ptwrap" open>
   <summary>주기율표로 찾기: 원소를 누르면 그 원소가 들어간 문헌과, 그 원소 함량을 바꿨을 때 보고된 결과가 나옴</summary>
   <div class="ptbox"><div><div class="ptgrid" id="pt"></div>
-    <div class="ptlegend">파란 칸 = 문헌에 있는 원소 · 주황 테두리 = 함량을 바꾼 비교가 있는 원소 · 여러 개 선택 = 모두 포함한 문헌만</div></div>
+    <div class="ptlegend">파란 칸 = 문헌에 있는 원소 · 주황 실선 = 함량을 바꾼 비교가 있음 · 주황 점선 = 함량이 공정·위치와 함께만 바뀜 (원소 효과 분리 안 됨) · 여러 개 선택 = 모두 포함한 문헌만</div></div>
     <div id="ptresult"><span class="hint" style="color:#6B7280">원소를 선택하면 결과가 여기 표시됨. 문헌에 보고된 경향을 모아 보여주는 것이며, 새 조성의 결과를 예측하지는 않음.</span></div></div>
 </details>
 <main>
@@ -86,6 +91,7 @@
   <aside id="panel">
     <h2>사용법</h2>
     <p class="hint">선을 누르면 그 관계를 보고한 문헌, 시편, 값, 원문 위치가 나옴. 박스를 누르면 그 변수에 들어오고 나가는 관계를 모두 보여줌.</p>
+    <p class="hint">단계(열)마다 패널로 묶음. 한 단계를 건너뛰는 관계(예: 조성 → 미세조직)는 가운데 패널을 지나지 않고 패널 위·아래의 우회 통로로 돌아감. 선을 누르면 그 경로만 강조되고, 빈 곳을 누르면 해제됨.</p>
     <p class="hint">선 굵기 = 지지 문헌 수. 회색 점선 테두리 = 원문을 아직 PDF로 확인하지 않은 기록 포함.</p>
     <p class="hint">역할 정의는 MatDREAMs를 따름: Input = 설계자가 고르는 조성·공정, Intermediate = 공정 중·후의 상태(용융풀 열·응고, 조직, 결함), Output = 물성.</p>
   </aside>
@@ -96,10 +102,10 @@ const SEM_KO = { observed_association:"관찰된 연관", causal_claim:"인과 �
 const EVI_KO = { measured:"측정", computed:"계산", "measured+computed":"측정+계산", theory:"이론" };
 const READ_KO = { pdf:"원문 확인", web_summary:"웹 요약만", secondary:"재수록만", metadata:"서지만" };
 const COLS = [
-  { key:"in", title:"INPUT", test:c => c.role==="Input" },
-  { key:"s1", title:"INTERMEDIATE · 용융풀 열·조성 상태", test:c => c.role==="Intermediate" && (c.group==="Thermal"||c.group==="Composition") },
-  { key:"s2", title:"INTERMEDIATE · 응고·조직·결함", test:c => c.role==="Intermediate" && !(c.group==="Thermal"||c.group==="Composition") },
-  { key:"out", title:"OUTPUT", test:c => c.role==="Output" },
+  { key:"in", title:"INPUT", sub:"조성·공정 (설계 변수)", color:"#1F6E9C", test:c => c.role==="Input" },
+  { key:"s1", title:"INTERMEDIATE ①", sub:"용융풀 열·조성 상태", color:"#E8962E", test:c => c.role==="Intermediate" && (c.group==="Thermal"||c.group==="Composition") },
+  { key:"s2", title:"INTERMEDIATE ②", sub:"응고·조직·결함", color:"#7A5C8E", test:c => c.role==="Intermediate" && !(c.group==="Thermal"||c.group==="Composition") },
+  { key:"out", title:"OUTPUT", sub:"물성", color:"#4F7F6A", test:c => c.role==="Output" },
 ];
 const GROUP_ORDER = ["Composition","Processing","Testing","Thermal","Solidification","Microstructure","Defect","Property"];
 const GROUP_KO = { Composition:"조성", Processing:"공정", Testing:"시험 조건", Thermal:"열", Solidification:"응고 기술자", Microstructure:"미세조직", Defect:"결함", Property:"물성" };
@@ -120,12 +126,16 @@ fetch("data/graph.json").then(r => r.json()).then(g => {
 const PT_ROWS = ["H,,,,,,,,,,,,,,,,,He","Li,Be,,,,,,,,,,,B,C,N,O,F,Ne","Na,Mg,,,,,,,,,,,Al,Si,P,S,Cl,Ar","K,Ca,Sc,Ti,V,Cr,Mn,Fe,Co,Ni,Cu,Zn,Ga,Ge,As,Se,Br,Kr","Rb,Sr,Y,Zr,Nb,Mo,Tc,Ru,Rh,Pd,Ag,Cd,In,Sn,Sb,Te,I,Xe","Cs,Ba,La,Hf,Ta,W,Re,Os,Ir,Pt,Au,Hg,Tl,Pb,Bi,Po,At,Rn"];
 const selEl = new Set();
 function papersWithEls() { if (!selEl.size) return null; return new Set(G.papers.filter(p => { const e = new Set((p.elements || "").split(";").filter(Boolean)); return [...selEl].every(x => e.has(x)); }).map(p => p.paper_id)); }
+function isCompRel(r) { return r.inputs.split(";").some(i => byConcept[i.trim()].group === "Composition"); }
+function paperVaried(p) { return (p.varied_elements || "").split(";").filter(Boolean); }
 function buildPT() {
-  const has = new Set(), vr = new Set();
-  G.papers.forEach(p => { (p.elements || "").split(";").filter(Boolean).forEach(e => has.add(e)); (p.varied_elements || "").split(";").filter(Boolean).forEach(e => vr.add(e)); });
+  const has = new Set(), vr = new Set(), jt = new Set();
+  G.papers.forEach(p => { (p.elements || "").split(";").filter(Boolean).forEach(e => has.add(e));
+    const comp = G.relations.some(r => r.paper_id === p.paper_id && isCompRel(r));
+    paperVaried(p).forEach(e => (comp ? vr : jt).add(e)); });
   const pt = document.getElementById("pt"); pt.innerHTML = "";
   PT_ROWS.forEach((row, r) => row.split(",").forEach((sym, c) => { if (!sym) return; const d = document.createElement("div");
-    d.className = "el" + (has.has(sym) ? " has" : "") + (vr.has(sym) ? " var" : "") + (selEl.has(sym) ? " on" : ""); d.textContent = sym; d.style.gridRow = r + 1; d.style.gridColumn = c + 1;
+    d.className = "el" + (has.has(sym) ? " has" : "") + (vr.has(sym) ? " var" : (jt.has(sym) ? " joint" : "")) + (selEl.has(sym) ? " on" : ""); d.textContent = sym; d.style.gridRow = r + 1; d.style.gridColumn = c + 1;
     if (has.has(sym)) d.addEventListener("click", () => { selEl.has(sym) ? selEl.delete(sym) : selEl.add(sym); buildPT(); draw(); showPT(); });
     pt.appendChild(d); }));
 }
@@ -134,14 +144,20 @@ function showPT() {
   if (!selEl.size) { box.innerHTML = '<span style="color:#6B7280">원소를 선택하면 결과가 여기 표시됨. 문헌에 보고된 경향을 모아 보여주는 것이며, 새 조성의 결과를 예측하지는 않음.</span>'; return; }
   const ps = papersWithEls(), els = [...selEl];
   const varied = G.relations.filter(r => { const p = byPaper[r.paper_id]; const v = (p.varied_elements || "").split(";");
-    return ps.has(r.paper_id) && els.some(e => v.includes(e)) && r.inputs.split(";").some(i => byConcept[i.trim()].group === "Composition"); });
+    return ps.has(r.paper_id) && els.some(e => v.includes(e)) && isCompRel(r); });
+  const joint = G.relations.filter(r => ps.has(r.paper_id) && !isCompRel(r) && els.some(e => paperVaried(byPaper[r.paper_id]).includes(e))
+    && !G.relations.some(x => x.paper_id === r.paper_id && isCompRel(x)));
   const D = { increase: ["↑", "#1F6E9C"], decrease: ["↓", "#B03A2E"], non_monotonic: ["∿", "#7A5C8E"], change: ["⇄", "#4F7F6A"] };
   let h = `<b>선택: ${els.join(", ")}</b> · 포함 문헌 ${ps.size}편 (${[...ps].map(id => byPaper[id].authors.split(" ")[0] + " " + byPaper[id].year).join(", ") || "없음"})`;
   h += `<div style="margin-top:6px;color:#374151"><b>이 원소 함량을 바꾼 비교 ${varied.length}건</b> (차트도 이 문헌들로 좁혀짐)</div>`;
   varied.forEach(r => { const [sym, col] = D[r.direction] || ["·", "#6B7280"]; const p = byPaper[r.paper_id];
     h += `<div class="card"><span class="dir" style="color:${col}">${sym}</span><span><b>${esc(r.inputs.split(";").map(i => byConcept[i.trim()].name_ko).join(" + "))} → ${esc(byConcept[r.output].name_ko)}</b>
       <span class="badge">${esc(p.authors.split(" ")[0])} ${esc(p.year)}</span> <span style="color:#8A4B00;font-size:12px">함께 바뀐 원소: ${esc((p.varied_elements || "").split(";").join(", "))}</span><br><span style="color:#374151">${esc(r.value_text)}</span> <span style="color:#6B7280">· ${esc(r.locator)}</span></span></div>`; });
-  if (!varied.length) h += `<div style="color:#6B7280;margin-top:4px">이 원소의 함량을 바꾼 비교는 아직 기록에 없음 → 문헌 공백 후보</div>`;
+  if (joint.length) { h += `<div style="margin-top:8px;color:#8A4B00"><b>함량이 공정·위치와 함께 바뀐 결합 비교 ${joint.length}건</b> · 원소 효과만 따로 분리되지 않음 (점선 테두리)</div>`;
+    joint.forEach(r => { const p = byPaper[r.paper_id];
+      h += `<div class="card"><span class="dir" style="color:#E8B66E">⋯</span><span><b>${esc(r.inputs.split(";").map(i => byConcept[i.trim()].name_ko).join(" + "))} → ${esc(byConcept[r.output].name_ko)}</b>
+        <span class="badge">${esc(p.authors.split(" ")[0])} ${esc(p.year)}</span> <span style="color:#8A4B00;font-size:12px">함께 바뀐 것: ${esc(r.co_varied)}</span><br><span style="color:#374151">${esc(r.value_text)}</span> <span style="color:#6B7280">· ${esc(r.locator)}</span></span></div>`; }); }
+  if (!varied.length && !joint.length) h += `<div style="color:#6B7280;margin-top:4px">이 원소의 함량을 바꾼 비교는 아직 기록에 없음 → 문헌 공백 후보</div>`;
   box.innerHTML = h;
 }
 function activeEdges() {
@@ -152,64 +168,142 @@ function activeEdges() {
     (scope==="all" || (scope==="DED" ? e.scope==="DED" : (e.scope==="theory"||e.scope==="calc"))));
 }
 
+const NODE_W = 190, PADX = 14, HEAD_H = 52, LANE = 7, GPAD = 16, BPAD = 14, GAPY = 10;
+function wrapLabel(s) {
+  const cw = ch => /[\u3131-\uD79D]/.test(ch) ? 12.2 : /[A-Z0-9]/.test(ch) ? 7.8 : 6.8, maxW = NODE_W - 20;
+  const words = s.split(" "), lines = [""]; 
+  words.forEach(w => { const cur = lines[lines.length - 1], test = cur ? cur + " " + w : w;
+    if ([...test].reduce((a, c) => a + cw(c), 0) <= maxW || !cur) lines[lines.length - 1] = test; else lines.push(w); });
+  if (lines.length > 2) { lines.length = 2; lines[1] = lines[1] + "…"; }
+  return lines.map(l => { let w = 0, o = ""; for (const c of l) { if (w + cw(c) > maxW) return o + "…"; w += cw(c); o += c; } return o; });
+}
+function rpath(P0, r = 7) {
+  const P = P0.filter((p, i) => i === 0 || Math.hypot(p[0] - P0[i - 1][0], p[1] - P0[i - 1][1]) > 0.5);
+  let d = `M${P[0][0]},${P[0][1]}`;
+  for (let i = 1; i < P.length - 1; i++) {
+    const [x0, y0] = P[i - 1], [x1, y1] = P[i], [x2, y2] = P[i + 1];
+    const d1 = Math.hypot(x1 - x0, y1 - y0), d2 = Math.hypot(x2 - x1, y2 - y1), rr = Math.min(r, d1 / 2, d2 / 2);
+    d += ` L${(x1 - (x1 - x0) / d1 * rr).toFixed(1)},${(y1 - (y1 - y0) / d1 * rr).toFixed(1)} Q${x1},${y1} ${(x1 + (x2 - x1) / d2 * rr).toFixed(1)},${(y1 + (y2 - y1) / d2 * rr).toFixed(1)}`;
+  }
+  const L = P[P.length - 1]; return d + ` L${L[0]},${L[1]}`;
+}
 function draw() {
   const edges = activeEdges();
   const used = new Set(edges.flatMap(e => [e.source, e.target]));
   const showAll = document.getElementById("showall").checked;
   const q = document.getElementById("q").value.trim().toLowerCase();
-  const wrap = document.getElementById("chartwrap");
-  const W = Math.max(wrap.clientWidth - 10, 900), colW = 200, nodeH = 30, gapY = 8;
-  const xs = COLS.map((_, i) => 24 + i * (W - 48 - colW) / (COLS.length - 1));
-  const pos = {}; let maxY = 0;
-  COLS.forEach((col, ci) => {
-    let y = 52;
-    const cs = G.concepts.filter(c => col.test(c) && (showAll || used.has(c.concept_id)))
-      .sort((a,b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group) || a.concept_id.localeCompare(b.concept_id));
-    let lastGroup = null;
-    cs.forEach(c => {
-      if (c.group !== lastGroup) { y += lastGroup ? 12 : 0; pos["__g_"+ci+"_"+c.group] = { x: xs[ci], y, group: c.group }; y += 16; lastGroup = c.group; }
-      pos[c.concept_id] = { x: xs[ci], y, w: colW, h: nodeH, c }; y += nodeH + gapY;
-    });
-    maxY = Math.max(maxY, y);
+  const N = COLS.length, colOf = id => COLS.findIndex(col => col.test(byConcept[id]));
+  const gi = id => GROUP_ORDER.indexOf(byConcept[id].group);
+  const cols = COLS.map(col => G.concepts.filter(c => col.test(c) && (showAll || used.has(c.concept_id))).map(c => c.concept_id)
+    .sort((a, b) => gi(a) - gi(b) || a.localeCompare(b)));
+  const vis = new Set(cols.flat()), agg = {};
+  edges.forEach(e => { if (!vis.has(e.source) || !vis.has(e.target)) return; const k = e.source + ">" + e.target; (agg[k] = agg[k] || []).push(e); });
+  const links = Object.entries(agg).map(([k, es]) => { const [s, t] = k.split(">"); return { k, s, t, es, cs: colOf(s), ct: colOf(t) }; });
+  // 1. order boxes inside each group so that connected boxes face each other (fewer crossings)
+  const rank = {}, nb = {};
+  cols.forEach(ids => ids.forEach((id, i) => rank[id] = i / Math.max(1, ids.length - 1)));
+  links.forEach(l => { (nb[l.s] = nb[l.s] || []).push(l.t); (nb[l.t] = nb[l.t] || []).push(l.s); });
+  for (let it = 0; it < 6; it++) cols.forEach((ids, ci) => {
+    const bc = id => { const o = (nb[id] || []).filter(x => colOf(x) !== ci); return o.length ? o.reduce((a, x) => a + rank[x], 0) / o.length : rank[id]; };
+    const key = Object.fromEntries(ids.map(id => [id, bc(id)]));
+    ids.sort((a, b) => gi(a) - gi(b) || key[a] - key[b] || a.localeCompare(b));
+    ids.forEach((id, i) => rank[id] = i / Math.max(1, ids.length - 1));
   });
+  // 2. route type of each link
+  links.forEach(l => { l.kind = l.ct === l.cs ? "same" : l.ct === l.cs + 1 ? "adj" : l.ct > l.cs ? "band" : "back"; });
+  const R = {}, Lf = {};
+  links.forEach(l => { if (l.kind === "back") { Lf[l.s] = (Lf[l.s] || 0) + 1; R[l.t] = (R[l.t] || 0) + 1; }
+    else { R[l.s] = (R[l.s] || 0) + 1; if (l.kind === "same") R[l.t] = (R[l.t] || 0) + 1; else Lf[l.t] = (Lf[l.t] || 0) + 1; } });
+  // 3. vertical layout inside panels (relative y)
+  const pos = {}, gheads = []; let contentH = 0;
+  cols.forEach((ids, ci) => { let y = HEAD_H, last = null;
+    ids.forEach(id => { const c = byConcept[id];
+      if (c.group !== last) { if (last) y += 8; gheads.push({ ci, y, group: c.group }); y += 18; last = c.group; }
+      const lines = wrapLabel(c.name_ko), k = Math.max(R[id] || 0, Lf[id] || 0);
+      const h = Math.max(lines.length > 1 ? 42 : 32, 7 * (k + 1));
+      pos[id] = { ci, y, h, lines, c }; y += h + GAPY; });
+    if (!ids.length) y += 30;
+    contentH = Math.max(contentH, y); });
+  const panelH = contentH + 4, ym = id => pos[id].y + pos[id].h / 2;
+  links.forEach(l => { if (l.kind === "band") l.side = (ym(l.s) + ym(l.t)) / 2 < panelH / 2 ? "top" : "bottom"; if (l.kind === "back") l.side = "bottom"; });
+  // 4. ports: spread the ends of the lines along each box side
+  const side = { R: {}, L: {} }, far = l => l.side === "top" ? -1e6 : l.side === "bottom" ? 1e6 : null;
+  const put = (S, id, l, end, key) => (side[S][id] = side[S][id] || []).push({ l, end, key });
+  links.forEach(l => { const f = far(l);
+    if (l.kind === "back") { put("L", l.s, l, "s", 1e6); put("R", l.t, l, "t", 1e6); }
+    else { put("R", l.s, l, "s", f ?? ym(l.t)); put(l.kind === "same" ? "R" : "L", l.t, l, "t", f ?? ym(l.s)); } });
+  ["R", "L"].forEach(S => { for (const id in side[S]) { const a = side[S][id].sort((x, y) => x.key - y.key), p = pos[id];
+    a.forEach((it, i) => { const y = p.y + p.h * (i + 1) / (a.length + 1); if (it.end === "s") it.l.ys = y; else it.l.yt = y; }); } });
+  // 5. bypass lanes above / below the panels
+  const top = links.filter(l => l.side === "top").sort((a, b) => a.cs - b.cs || a.ys - b.ys);
+  const bot = links.filter(l => l.side === "bottom").sort((a, b) => a.cs - b.cs || a.ys - b.ys);
+  top.forEach((l, i) => l.band = i); bot.forEach((l, i) => l.band = i);
+  // 6. vertical lanes in the gutters between panels (lines never run through a panel)
+  const gut = Array.from({ length: N }, () => ({ src: [], mid: [], dst: [] }));
+  links.forEach(l => {
+    if (l.kind === "adj" || l.kind === "same") gut[l.cs].mid.push({ l, s: "x", a: Math.min(l.ys, l.yt), b: Math.max(l.ys, l.yt) });
+    else if (l.kind === "band") { const T = l.side === "top";
+      gut[l.cs].src.push({ l, s: "x1", a: T ? -1e9 : l.ys, b: T ? l.ys : 1e9, o: T ? l.ys : 1e7 - l.ys });
+      gut[l.ct - 1].dst.push({ l, s: "x2", a: T ? -1e9 : l.yt, b: T ? l.yt : 1e9, o: T ? l.band : 1e7 - l.band }); }
+    else { gut[l.cs - 1].dst.push({ l, s: "x1", a: l.ys, b: 1e9, o: 1e7 - l.band }); gut[l.ct].src.push({ l, s: "x2", a: l.yt, b: 1e9, o: 1e7 - l.band }); }
+  });
+  const pack = items => { const lanes = []; items.forEach(it => { let j = lanes.findIndex(ln => ln.every(o => it.a > o.b + 12 || it.b < o.a - 12));
+    if (j < 0) { lanes.push([]); j = lanes.length - 1; } lanes[j].push(it); it.lane = j; }); return lanes.length; };
+  gut.forEach(g => { g.src.sort((a, b) => a.o - b.o); g.dst.sort((a, b) => a.o - b.o); g.mid.sort((a, b) => a.a - b.a);
+    g.ns = pack(g.src); g.nm = pack(g.mid); g.nd = pack(g.dst);
+    g.T = g.ns + g.nm + g.nd + (g.ns && (g.nm || g.nd) ? 1 : 0) + (g.nm && g.nd ? 1 : 0);
+    g.w = Math.max(56, 2 * GPAD + Math.max(0, g.T - 1) * LANE); });
+  const panelW = NODE_W + 2 * PADX, colX = [], gutX = []; let x = 12;
+  for (let i = 0; i < N; i++) { colX[i] = x; x += panelW; gutX[i] = x; x += gut[i].w; }
+  const totalW = x;
+  gut.forEach((g, i) => { const base = gutX[i] + (g.w - (g.T - 1) * LANE) / 2;
+    g.src.forEach(it => it.l[it.s] = base + it.lane * LANE);
+    g.mid.forEach(it => it.l[it.s] = base + (g.ns + (g.ns ? 1 : 0) + it.lane) * LANE);
+    g.dst.forEach(it => it.l[it.s] = base + (g.T - 1 - it.lane) * LANE); });
+  const topH = top.length ? 2 * BPAD + (top.length - 1) * LANE : 0, Y0 = 8 + topH, PB = Y0 + panelH;
+  top.forEach(l => l.yb = 8 + BPAD + l.band * LANE); bot.forEach(l => l.yb = PB + BPAD + l.band * LANE);
+  const H = PB + (bot.length ? 2 * BPAD + (bot.length - 1) * LANE : 12) + 4;
+  const nx = id => colX[pos[id].ci] + PADX;
+  // 7. draw
   const svg = document.getElementById("chart");
-  svg.setAttribute("width", W); svg.setAttribute("height", maxY + 30);
+  svg.setAttribute("width", totalW); svg.setAttribute("height", H);
+  svg.classList.toggle("hassel", !!(selEdge || selNode));
   let h = "";
-  COLS.forEach((col, ci) => { h += `<text class="colhead" x="${xs[ci]}" y="28">${col.title}</text>`; });
-  for (const k in pos) if (k.startsWith("__g_")) { const g = pos[k]; h += `<text class="grouphead" x="${g.x}" y="${g.y + 11}">${GROUP_KO[g.group]}</text>`; }
-  // aggregate edges per concept pair
-  const agg = {};
-  edges.forEach(e => { if (!pos[e.source] || !pos[e.target]) return; const k = e.source + ">" + e.target; (agg[k] = agg[k] || []).push(e); });
-  const colOf = id => COLS.findIndex(col => col.test(byConcept[id]));
+  COLS.forEach((col, ci) => { const px = colX[ci];
+    h += `<rect class="panel" x="${px}" y="${Y0}" width="${panelW}" height="${panelH}" rx="10" fill="#F8FAFC" stroke="#D5DCE4"/>`;
+    h += `<circle cx="${px + 18}" cy="${Y0 + 20}" r="4" fill="${col.color}"/><text x="${px + 28}" y="${Y0 + 24}" font-size="12" font-weight="700" fill="#1B2A57" letter-spacing=".04em">${col.title}</text>`;
+    h += `<text x="${px + 28}" y="${Y0 + 40}" font-size="11" fill="#6B7280">${col.sub} · ${cols[ci].length}</text>`;
+    if (!cols[ci].length) h += `<text x="${px + PADX}" y="${Y0 + HEAD_H + 18}" font-size="11" fill="#9AA3AE">현재 필터에 해당 없음</text>`; });
+  gheads.forEach(g => { h += `<text class="grouphead" x="${colX[g.ci] + PADX}" y="${Y0 + g.y + 12}">${GROUP_KO[g.group]}</text>`; });
   let edgeSvg = "";
-  Object.entries(agg).forEach(([k, es]) => {
-    const [s, t] = k.split(">"); const a = pos[s], b = pos[t];
-    const papers = new Set(es.map(e => e.paper));
-    const semCount = {}; es.forEach(e => semCount[e.semantics] = (semCount[e.semantics]||0) + 1);
-    const sem = Object.entries(semCount).sort((x,y)=>y[1]-x[1])[0][0];
-    const dashed = es.every(e => e.evidence === "computed" || e.evidence === "theory");
-    const wdt = 1.4 + 1.2 * (papers.size - 1);
-    let d;
-    if (colOf(s) === colOf(t)) { const x = a.x + a.w, y1 = a.y + a.h/2, y2 = b.y + b.h/2, bend = 28 + Math.min(40, Math.abs(y2-y1)/6);
-      d = `M${x},${y1} C${x+bend},${y1} ${x+bend},${y2} ${x+2},${y2}`; }
-    else if (colOf(s) < colOf(t)) { const x1 = a.x + a.w, y1 = a.y + a.h/2, x2 = b.x - 2, y2 = b.y + b.h/2, mx = (x1+x2)/2;
-      d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`; }
-    else { const x1 = a.x, y1 = a.y + a.h/2, x2 = b.x + b.w + 2, y2 = b.y + b.h/2, mx = (x1+x2)/2;
-      d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`; }
-    const isSel = selEdge === k || (selNode && (s === selNode || t === selNode));
-    edgeSvg += `<path class="edge${isSel?" sel":""}" data-k="${k}" d="${d}" stroke="${SEM_COLOR[sem]}" stroke-width="${wdt}" ${dashed?'stroke-dasharray="6 4"':''} marker-end="url(#ar_${sem})"><title>${byConcept[s].name_ko} → ${byConcept[t].name_ko} (${papers.size}편)</title></path>`;
+  const related = new Set();
+  links.forEach(l => {
+    const a = nx(l.s), b = nx(l.t), ys = Y0 + l.ys, yt = Y0 + l.yt; let P;
+    if (l.kind === "adj") P = [[a + NODE_W, ys], [l.x, ys], [l.x, yt], [b - 1, yt]];
+    else if (l.kind === "same") P = [[a + NODE_W, ys], [l.x, ys], [l.x, yt], [b + NODE_W + 1, yt]];
+    else if (l.kind === "band") P = [[a + NODE_W, ys], [l.x1, ys], [l.x1, l.yb], [l.x2, l.yb], [l.x2, yt], [b - 1, yt]];
+    else P = [[a, ys], [l.x1, ys], [l.x1, l.yb], [l.x2, l.yb], [l.x2, yt], [b + NODE_W + 1, yt]];
+    const papers = new Set(l.es.map(e => e.paper)), semCount = {};
+    l.es.forEach(e => semCount[e.semantics] = (semCount[e.semantics] || 0) + 1);
+    const sem = Object.entries(semCount).sort((x, y) => y[1] - x[1])[0][0];
+    const dashed = l.es.every(e => e.evidence === "computed" || e.evidence === "theory");
+    const wdt = Math.min(4, 1.4 + 1.0 * (papers.size - 1)), d = rpath(P);
+    const isSel = selEdge === l.k || (selNode && (l.s === selNode || l.t === selNode));
+    if (isSel) { related.add(l.s); related.add(l.t); }
+    edgeSvg += `<g class="edge${isSel ? " sel" : ""}" data-k="${l.k}"><path class="hit" d="${d}"/><path class="ev" d="${d}" stroke="${SEM_COLOR[sem]}" stroke-width="${wdt}" ${dashed ? 'stroke-dasharray="6 4"' : ""} marker-end="url(#ar_${sem})"/><title>${esc(byConcept[l.s].name_ko)} → ${esc(byConcept[l.t].name_ko)} (${papers.size}편)</title></g>`;
   });
-  let defs = "<defs>" + Object.entries(SEM_COLOR).map(([k,c]) => `<marker id="ar_${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join("") + "</defs>";
+  const defs = "<defs>" + Object.entries(SEM_COLOR).map(([k, c]) => `<marker id="ar_${k}" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="${c}"/></marker>`).join("") + "</defs>";
   let nodeSvg = "";
-  for (const id in pos) { const p = pos[id]; if (!p.c) continue;
+  for (const id in pos) { const p = pos[id], X = nx(id), Y = Y0 + p.y;
     const dim = (!used.has(id)) || (q && !(p.c.name_ko + " " + p.c.name_en + " " + id).toLowerCase().includes(q));
-    const label = p.c.name_ko.length > 16 ? p.c.name_ko.slice(0, 15) + "…" : p.c.name_ko;
-    nodeSvg += `<g class="node${dim?" dim":""}${selNode===id?" sel":""}" data-id="${id}"><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}"/><text x="${p.x+10}" y="${p.y+19}">${label}</text><title>${id} ${p.c.name_ko} (${p.c.name_en})</title></g>`;
-  }
+    const ty = Y + p.h / 2 - (p.lines.length - 1) * 8 + 4.5;
+    nodeSvg += `<g class="node${dim ? " dim" : ""}${selNode === id ? " sel" : ""}${related.has(id) ? " rel" : ""}" data-id="${id}"><rect x="${X}" y="${Y}" width="${NODE_W}" height="${p.h}"/>` +
+      p.lines.map((ln, i) => `<text x="${X + 10}" y="${ty + i * 16}">${esc(ln)}</text>`).join("") + `<title>${id} ${esc(p.c.name_ko)} (${esc(p.c.name_en)})</title></g>`; }
   svg.innerHTML = defs + h + edgeSvg + nodeSvg;
-  svg.querySelectorAll(".edge").forEach(el => el.addEventListener("click", () => { selEdge = el.dataset.k; selNode = null; showRels(agg[selEdge].map(e => e.rel_id), "edge", selEdge); draw(); }));
-  svg.querySelectorAll(".node").forEach(el => el.addEventListener("click", () => { selNode = el.dataset.id; selEdge = null;
+  svg.querySelectorAll(".edge").forEach(el => el.addEventListener("click", ev => { ev.stopPropagation(); selEdge = el.dataset.k; selNode = null; showRels(agg[selEdge].map(e => e.rel_id), "edge", selEdge); draw(); }));
+  svg.querySelectorAll(".node").forEach(el => el.addEventListener("click", ev => { ev.stopPropagation(); selNode = el.dataset.id; selEdge = null;
     const rels = [...new Set(edges.filter(e => e.source === selNode || e.target === selNode).map(e => e.rel_id))]; showRels(rels, "node", selNode); draw(); }));
+  svg.onclick = () => { if (selEdge || selNode) { selEdge = selNode = null; draw(); } };
 }
 
 

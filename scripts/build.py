@@ -3,6 +3,7 @@
 Usage:  python scripts/build.py
 Writes:
   docs/data/graph.json   data for the interactive chart (docs/index.html)
+  docs/chart_offline.html the same chart with the data inside; open it by double-click
   reports/coverage.md    which papers support which concept-to-concept relation
   reports/gaps.md        role combinations and concepts with no evidence
   reports/todo.md        what still has to be found or checked (papers, figures, locators)
@@ -46,6 +47,15 @@ def main():
     out = ROOT / "docs" / "data" / "graph.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(graph, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    # offline copy: the same page with the data inside, opens by double-click (no server needed)
+    page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    hook = 'fetch("data/graph.json").then(r => r.json()).then(g => {'
+    if hook in page:
+        data = json.dumps(graph, ensure_ascii=False).replace("</", "<\\/")
+        page = page.replace("<script>", "<script>const GRAPH = " + data + ";</script>\n<script>", 1)
+        page = page.replace(hook, "Promise.resolve(GRAPH).then(g => {")
+        (ROOT / "docs" / "chart_offline.html").write_text(page, encoding="utf-8")
 
     # ---- coverage: concept pair -> papers
     pair = defaultdict(lambda: defaultdict(set))

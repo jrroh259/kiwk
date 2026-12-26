@@ -19,3 +19,9 @@ Carroll2015,Carroll et al.,2015,DED Ti-6Al-4V 인장 이방성,10.1016/j.actamat
 Li2021,Li et al.,2021,L-DED near-α Ti α texture와 항복 이방성,10.1016/j.msea.2021.141771,Ti-6Al-2Zr-1Mo-1V,L-DED,property_link,pdf,추출 1건,Ti;Al;Zr;Mo;V,
 Weaver2021,Weaver & Rosenthal,2021,LPBF 인장 이방성 원인 종설 (NIST),10.6028/nist.ams.100-44,various,LPBF,review,web_summary,종설: 관계 기록 대신 해석 근거,,
 DebRoy2018,DebRoy et al.,2018,금속 AM 공정·조직·물성 종설 (용융풀 대류),10.1016/j.pmatsci.2017.10.001,various,various,review,pdf,용융풀 유동 근거 2건,,
+Dinda2012,Dinda et al.,2012,"IN718 레이저 적층, 주사 패턴과 texture",10.1016/j.scriptamat.2012.06.014,IN718 on IN718 판재,"L-DED (DMD, powder)",core,pdf,추출 2건,Ni;Cr;Fe;Nb;Mo;Ti;Al,
+Carroll2016,Carroll et al.,2016,"304L→IN625 경사 FGM, 균열과 탄화물",10.1016/j.actamat.2016.02.019,SS304L/IN625,L-DED (powder),core,pdf,추출 3건,Fe;Cr;Ni;Mo;Nb;Mn;Si,Ni;Fe;Nb;Mo
+Chechik2021,Chechik et al.,2021,316L DED 선입열·높이별 texture와 경도,10.1016/j.addma.2020.101806,316L,L-DED (powder),core,pdf,추출 3건,Fe;Cr;Ni;Mo;Mn;Si,
+Khodabakhshi2024,Khodabakhshi et al.,2024,316L DED 냉각 속도 폐루프 제어와 texture 구배,10.1016/j.matdes.2024.113266,316L on 탄소강,L-DED (powder),core,pdf,추출 4건,Fe;Cr;Ni;Mo;Mn;Si,
+LiS2022,Li S. et al.,2022,IN625 WAAM 전류로 CET 제어,10.1016/j.addma.2022.102958,IN625 on Q235,Arc DED (CMT wire),core,pdf,추출 4건,Ni;Cr;Mo;Nb;Fe,
+Chen2020,Chen et al.,2020,316L/IN625 bimetal 적층 순서와 계면·균열,10.1016/j.addma.2020.101037,SS316L/IN625,L-DED (powder),core,pdf,추출 4건,Fe;Cr;Ni;Mo;Nb;Mn;Si,Ni;Fe

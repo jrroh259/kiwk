@@ -27,3 +27,8 @@ Xue-01-o2,Xue-01,B 0.08 wt%,prior β 크기,35,μm,text,Section 3.1
 Xue-02-o1,Xue-02,B 0.25 wt%,YS 이방성,2.45,%,text,Section 3.4
 Carroll-01-o1,Carroll-01,longitudinal / build,El,11 / 14,%,table,Table 2
 Li-01-o1,Li-01,VD / HD / OD,YS,899.7 / 937.3 / 1016.7,MPa,table,Table 5
+Chechik-02-o1,Chechik-02,"13.3 J/mm 벽, Y방향",texture 최대,3.4,MUD,text,Section 3.3
+LiS-03-o1,LiS-03,125 J/mm 주상,<001> 최대 세기,12,MUD,text,Fig. 4c
+LiS-03-o2,LiS-03,140 J/mm 등축,<001> 최대 세기,2,MUD,text,Fig. 4f
+LiS-04-o1,LiS-04,주상 / 등축,YS,310 / 404,MPa,text,Section 3.3
+LiS-01-o1,LiS-01,125 / 140 J/mm,G,2.65e5 / 4.10e4,K/m,text,Section 4.1
