@@ -10,6 +10,7 @@ concept 쌍마다 근거 문헌과 관계 의미. 독립 문헌 수가 많을수
 | I-09 분말 조성 | S-13 결정립 크기·종횡비 | 3 | Khan2026 (mechanism); Liu2022 (observed_association); Xue2019 (causal_claim) |
 | I-09 분말 조성 | S-16 주요 texture 성분 | 3 | Chen2020 (observed_association); Liu2022 (observed_association); Radhakrishnan2024 (observed_association) |
 | I-12 분말 혼합비 (경사 조성) | S-22 균열·기공 | 3 | Carroll2016 (mechanism); Ghanavati2025 (observed_association); Kim2021 (observed_association) |
+| S-08 국부 조성 | S-21 1차 응고상 | 2 | DeNonno2024 (causal_claim); Martin2025 (causal_claim) |
 | I-12 분말 혼합비 (경사 조성) | S-10 응고 형태 | 2 | Carroll2016 (observed_association); Cigir2026 (observed_association) |
 | S-16 주요 texture 성분 | O-02 연신율 | 2 | Gokcekaya2021 (causal_claim); Marattukalam2020 (causal_claim) |
 | I-15 하중 방향 | O-01 강도 | 2 | Gokcekaya2021 (causal_claim); Li2021 (causal_claim) |
@@ -25,7 +26,12 @@ concept 쌍마다 근거 문헌과 관계 의미. 독립 문헌 수가 많을수
 | I-12 분말 혼합비 (경사 조성) | O-03 경도 | 1 | Kim2021 (observed_association) |
 | S-22 균열·기공 | O-03 경도 | 1 | Kim2021 (causal_claim) |
 | I-01 레이저 출력 P | S-08 국부 조성 | 1 | Martin2025 (observed_association) |
-| S-08 국부 조성 | S-21 1차 응고상 | 1 | Martin2025 (causal_claim) |
+| S-06 냉각 속도 G·R | S-17 상 구성 | 1 | Martin2025 (causal_claim) |
+| I-06 주사 전략 | S-08 국부 조성 | 1 | DeNonno2024 (observed_association) |
+| S-05 성장 속도 R | S-21 1차 응고상 | 1 | DeNonno2024 (mechanism) |
+| I-06 주사 전략 | S-15 Texture 세기 | 1 | DeNonno2024 (observed_association) |
+| S-21 1차 응고상 | S-16 주요 texture 성분 | 1 | DeNonno2024 (mechanism) |
+| S-06 냉각 속도 G·R | S-16 주요 texture 성분 | 1 | DeNonno2024 (mechanism) |
 | M-08 기판–증착층 결정 관계 | S-16 주요 texture 성분 | 1 | Tyagi2024 (observed_association) |
 | S-16 주요 texture 성분 | S-22 균열·기공 | 1 | Ghanavati2025 (causal_claim) |
 | I-01 레이저 출력 P | S-17 상 구성 | 1 | Cigir2026 (observed_association) |

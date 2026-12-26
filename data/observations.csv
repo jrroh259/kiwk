@@ -14,6 +14,10 @@ Kim-03-o1,Kim-03,결함 구간 제외,경도 최소,200.1,HV0.5,text,본문
 Martin-01-o1,Martin-01,"900 W, 1층",Ni,28,wt%,figure_read,Fig. 4a
 Martin-01-o2,Martin-01,"780 W, 1층",Ni,16,wt%,figure_read,Fig. 4b
 Martin-02-o1,Martin-02,"900 W, 2층",1차상 전이 속도,2e-3,m/s,text,Fig. 13 설명
+Martin-03-o1,Martin-03,최종 시편,페라이트 분율,1–2,%,text,Section 4.3
+DeN-01-o1,DeN-01,단일 / 다중 트랙 (토치),Creq/Nieq,1.46 / 1.15,—,table,Table 1
+DeN-01-o2,DeN-01,단일 / 다중 트랙 (토치),Ni,11.46 / 14.72,wt%,table,Table 1
+DeN-04-o1,DeN-04,단일 / 다중 트랙,(001) 15° 이내 분율,67 / 30,%,text,Section 3.2
 Ramakrishnan-01-o1,Ramakrishnan-01,대부분 층,G,5e4,K/m,text,결론
 Gokcekaya-01-o1,Gokcekaya-01,CLM,YS / UTS / El,571 / 1012 / 23.5,MPa / MPa / %,table,Table 1
 Gokcekaya-01-o2,Gokcekaya-01,SCM,YS / UTS / El,557 / 957 / 20.2,MPa / MPa / %,table,Table 1
