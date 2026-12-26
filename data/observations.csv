@@ -32,3 +32,6 @@ LiS-03-o1,LiS-03,125 J/mm 주상,<001> 최대 세기,12,MUD,text,Fig. 4c
 LiS-03-o2,LiS-03,140 J/mm 등축,<001> 최대 세기,2,MUD,text,Fig. 4f
 LiS-04-o1,LiS-04,주상 / 등축,YS,310 / 404,MPa,text,Section 3.3
 LiS-01-o1,LiS-01,125 / 140 J/mm,G,2.65e5 / 4.10e4,K/m,text,Section 4.1
+Rad-04-o1,Rad-04,CoFeNi / CoCrFeNi,{110} 극점도 최대,2.4 / 5.3,m.r.d.,text,p.4
+Rad-01-o1,Rad-01,CoFeNi / CoCr24FeNi,융점 열전도도,36 / 26,W/m·K,text,Abstract
+Khan-01-o1,Khan-01,Ti 0 / 3 / 6 at%,Q (DSC),11.6 / 27.7 / 43.7,°C,text,Section 5.2

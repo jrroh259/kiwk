@@ -25,3 +25,5 @@ Chechik2021,Chechik et al.,2021,316L DED 선입열·높이별 texture와 경도,
 Khodabakhshi2024,Khodabakhshi et al.,2024,316L DED 냉각 속도 폐루프 제어와 texture 구배,10.1016/j.matdes.2024.113266,316L on 탄소강,L-DED (powder),core,pdf,추출 4건,Fe;Cr;Ni;Mo;Mn;Si,
 LiS2022,Li S. et al.,2022,IN625 WAAM 전류로 CET 제어,10.1016/j.addma.2022.102958,IN625 on Q235,Arc DED (CMT wire),core,pdf,추출 4건,Ni;Cr;Mo;Nb;Fe,
 Chen2020,Chen et al.,2020,316L/IN625 bimetal 적층 순서와 계면·균열,10.1016/j.addma.2020.101037,SS316L/IN625,L-DED (powder),core,pdf,추출 4건,Fe;Cr;Ni;Mo;Nb;Mn;Si,Ni;Fe
+Radhakrishnan2024,Radhakrishnan et al.,2024,"CoCrxFeNi DED, Cr 함량 → 열전도도 → 결정립 형태",10.1016/j.addma.2024.104387,CoCrxFeNi (Cr 0–24 at%),L-DED (powder),core,pdf,추출 5건,Co;Cr;Fe;Ni,Cr
+Khan2026,Khan et al.,2026,"CoCrNi+Ti PBF, Q 기반 미세화의 한계",10.1016/j.addma.2026.105279,"CoCrNi, (CoCrNi)97Ti3","LPBF (in-situ), 주조, 단일 트랙",core,pdf,추출 5건,Co;Cr;Ni;Ti,Ti

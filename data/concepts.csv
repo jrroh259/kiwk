@@ -46,7 +46,7 @@ S-17,상 구성,Phase constitution,Intermediate,Microstructure,vol%,measured,"La
 S-18,미세 편석,Microsegregation,Intermediate,Microstructure,—,measured,수지상 사이 용질 농축,분석 위치,k
 S-19,결정립계 상,Grain boundary phase,Intermediate,Microstructure,—,measured,"결정립계 α, 결정립계 석출물 등",연속성 기록,연성 이방성
 S-22,균열·기공,Cracks / pores,Intermediate,Defect,mm/mm²,measured,"균열 밀도·길이, 기공률","측정 면적, CT/단면","응고 구간, 상, 액막"
-O-01,방향별 강도,Directional strength,Output,Property,MPa,measured,BD 대비 방향별 항복·인장 강도,시편 채취 방향,texture → 이방성
+O-01,강도,Strength,Output,Property,MPa,measured,항복·인장 강도,시편 채취 방향 (하중 방향과 BD 사이 각),"결정립 크기, texture, 상, 결함"
 O-02,연신율,Elongation,Output,Property,%,measured,파단 연신율,표점 거리,"texture, 결함"
 O-03,경도,Hardness,Output,Property,HV,measured,높이별 경도,"하중, 유지 시간","조성 경로, 상, 결함"
 O-05,탄성계수,Young's modulus,Output,Property,GPa,measured,방향별 탄성계수,측정 방법 (인장/초음파),결정 이방성
