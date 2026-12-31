@@ -4,16 +4,18 @@ concept 쌍마다 근거 문헌과 관계 의미. 독립 문헌 수가 많을수
 
 | 입력 | 출력 | 문헌 수 | 문헌 (관계 의미) |
 |---|---|---|---|
+| I-06 주사 전략 | S-16 주요 texture 성분 | 4 | Dinda2012 (mechanism); Kumar2024 (observed_association); Pan2026 (causal_claim); Wei2015 (mechanism) |
 | S-04 온도구배 G | S-12 등축정 분율·CET | 4 | Gaumann2001 (mechanism); Hunt1984 (mechanism); Khan2026 (mechanism); LiS2022 (mechanism) |
-| I-06 주사 전략 | S-16 주요 texture 성분 | 3 | Dinda2012 (mechanism); Pan2026 (causal_claim); Wei2015 (mechanism) |
 | I-12 분말 혼합비 (경사 조성) | S-17 상 구성 | 3 | Carroll2016 (computational_prediction); Cigir2026 (observed_association); Pan2026 (observed_association) |
 | I-09 분말 조성 | S-13 결정립 크기·종횡비 | 3 | Khan2026 (mechanism); Liu2022 (observed_association); Xue2019 (causal_claim) |
 | I-09 분말 조성 | S-16 주요 texture 성분 | 3 | Chen2020 (observed_association); Liu2022 (observed_association); Radhakrishnan2024 (observed_association) |
 | I-12 분말 혼합비 (경사 조성) | S-22 균열·기공 | 3 | Carroll2016 (mechanism); Ghanavati2025 (observed_association); Kim2021 (observed_association) |
+| I-15 하중 방향 | O-01 강도 | 3 | Gokcekaya2021 (causal_claim); Kumar2024 (mechanism); Li2021 (causal_claim) |
 | S-08 국부 조성 | S-21 1차 응고상 | 2 | DeNonno2024 (causal_claim); Martin2025 (causal_claim) |
+| I-06 주사 전략 | S-13 결정립 크기·종횡비 | 2 | Dinda2012 (observed_association); Kumar2024 (observed_association) |
+| S-16 주요 texture 성분 | O-01 강도 | 2 | Kumar2024 (mechanism); Li2021 (causal_claim) |
 | I-12 분말 혼합비 (경사 조성) | S-10 응고 형태 | 2 | Carroll2016 (observed_association); Cigir2026 (observed_association) |
 | S-16 주요 texture 성분 | O-02 연신율 | 2 | Gokcekaya2021 (causal_claim); Marattukalam2020 (causal_claim) |
-| I-15 하중 방향 | O-01 강도 | 2 | Gokcekaya2021 (causal_claim); Li2021 (causal_claim) |
 | S-06 냉각 속도 G·R | S-15 Texture 세기 | 2 | Chechik2021 (observed_association); Khodabakhshi2024 (observed_association) |
 | I-12 분말 혼합비 (경사 조성) | S-15 Texture 세기 | 1 | Pan2026 (observed_association) |
 | I-12 분말 혼합비 (경사 조성) | S-16 주요 texture 성분 | 1 | Pan2026 (observed_association) |
@@ -50,10 +52,8 @@ concept 쌍마다 근거 문헌과 관계 의미. 독립 문헌 수가 많을수
 | I-12 분말 혼합비 (경사 조성) | S-01 용융풀 깊이·폭 | 1 | Cigir2026 (computational_prediction) |
 | S-13 결정립 크기·종횡비 | O-02 연신율 | 1 | Carroll2015 (causal_claim) |
 | S-19 결정립계 상 | O-02 연신율 | 1 | Carroll2015 (causal_claim) |
-| S-16 주요 texture 성분 | O-01 강도 | 1 | Li2021 (causal_claim) |
 | S-23 용융풀 유동 (Marangoni) | S-01 용융풀 깊이·폭 | 1 | DebRoy2018 (mechanism) |
 | I-09 분말 조성 | S-23 용융풀 유동 (Marangoni) | 1 | DebRoy2018 (mechanism) |
-| I-06 주사 전략 | S-13 결정립 크기·종횡비 | 1 | Dinda2012 (observed_association) |
 | I-05 에너지 밀도 | S-06 냉각 속도 G·R | 1 | Chechik2021 (observed_association) |
 | S-15 Texture 세기 | O-03 경도 | 1 | Chechik2021 (observed_association) |
 | S-13 결정립 크기·종횡비 | O-03 경도 | 1 | Chechik2021 (observed_association) |

@@ -18,6 +18,9 @@ Martin-03-o1,Martin-03,최종 시편,페라이트 분율,1–2,%,text,Section 4.
 DeN-01-o1,DeN-01,단일 / 다중 트랙 (토치),Creq/Nieq,1.46 / 1.15,—,table,Table 1
 DeN-01-o2,DeN-01,단일 / 다중 트랙 (토치),Ni,11.46 / 14.72,wt%,table,Table 1
 DeN-04-o1,DeN-04,단일 / 다중 트랙,(001) 15° 이내 분율,67 / 30,%,text,Section 3.2
+Kum-03-o1,Kum-03,hatch 0° / 60°,항복강도 (압축),495 / 481,MPa,table,Table 2
+Kum-04-o1,Kum-04,hatch 0° / 60°,진응력 (ε = 0.4),920 / 793,MPa,table,Table 2
+Kum-03-o2,Kum-03,hatch 0° / 60°,hard 결정립 분율 (BD 압축),52 / 26,%,text,Section 4
 Ramakrishnan-01-o1,Ramakrishnan-01,대부분 층,G,5e4,K/m,text,결론
 Gokcekaya-01-o1,Gokcekaya-01,CLM,YS / UTS / El,571 / 1012 / 23.5,MPa / MPa / %,table,Table 1
 Gokcekaya-01-o2,Gokcekaya-01,SCM,YS / UTS / El,557 / 957 / 20.2,MPa / MPa / %,table,Table 1
