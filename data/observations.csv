@@ -42,3 +42,30 @@ LiS-01-o1,LiS-01,125 / 140 J/mm,G,2.65e5 / 4.10e4,K/m,text,Section 4.1
 Rad-04-o1,Rad-04,CoFeNi / CoCrFeNi,{110} 극점도 최대,2.4 / 5.3,m.r.d.,text,p.4
 Rad-01-o1,Rad-01,CoFeNi / CoCr24FeNi,융점 열전도도,36 / 26,W/m·K,text,Abstract
 Khan-01-o1,Khan-01,Ti 0 / 3 / 6 at%,Q (DSC),11.6 / 27.7 / 43.7,°C,text,Section 5.2
+Chechik-04-o1,Chechik-04,"저입열 벽, 상부",용융풀 면적,0.5,mm²,text,Section 3.2
+Chechik-05-o1,Chechik-05,Wall D,log-log 기울기 n,1.05,—,text,Section 3.2
+Cigir-04-o1,Cigir-04,"5조성, 1500 W",용융풀 깊이 (실험),0.203–0.408,mm,table,Table 7
+Cigir-04-o2,Cigir-04,"5조성, 2100 W",용융풀 깊이 (실험),0.570–0.591,mm,table,Table 7
+LiS-05-o1,LiS-05,주상 / 등축,용융풀 깊이,4.2 / 5.5,mm,text,Section 3.2
+LiS-05-o2,LiS-05,주상 / 등축,용융풀 폭,12.1 / 14.4,mm,text,Section 3.2
+Chen-05-o1,Chen-05,Type-I 계면,전이대 폭,50,μm,text,Fig. 9b 설명
+Tyagi-02-o1,Tyagi-02,316L/IN625 계면,전이 영역 폭,55,μm,text,Fig. 6 설명
+Ramakrishnan-03-o1,Ramakrishnan-03,게이지 구간,PDAS 범위,30–65,μm,text,Section 3.1.3
+LiS-06-o1,LiS-06,주상 / 등축,SDAS,9.5 / 17.6,μm,table,Table 5
+LiS-06-o2,LiS-06,주상 / 등축,CL (역산),5.21e2 / 0.82e2,K/s,table,Table 5
+Ahsan-02-o1,Ahsan-02,먼 영역 / 융합선 아래,SDAS,7.70 / 6.04,μm,text,Section 4.1
+Ghanavati-03-o1,Ghanavati-03,FGM-25% / FGM-50%,연신율,23.5 / 52,%,text,Section 3; Abstract
+Ghanavati-03-o2,Ghanavati-03,FGM-25% / FGM-50%,인장강도,420 / 540,MPa,text,Section 3; Abstract
+Gokcekaya-03-o1,Gokcekaya-03,"360 W, 1000 mm/s",G / R,4.79e6 / 1.02e-1,K/m / m/s,table,Table 4
+Gokcekaya-05-o1,Gokcekaya-05,PCM / CLM / SCM,평균 결정립 크기,16.4 / 24.2 / 21.1,μm,table,Table 1
+Gokcekaya-06-o1,Gokcekaya-06,0° / 35° / 45°,측정 Schmid factor,0.448 / 0.377 / 0.393,—,table,Table 2
+Marattukalam-04-o1,Marattukalam-04,Z / Y / Rot,셀 간격,0.76 / 0.53 / 0.40,μm,table,Table 1
+Marattukalam-05-o1,Marattukalam-05,Z / Y / Rot,YS,554 / 555 / 603,MPa,table,Table 1
+Xue-03-o1,Xue-03,"0.08 wt% B, T / L",UTS,1108 / 1062,MPa,text,Conclusion 4
+Xue-04-o1,Xue-04,"0.08 wt% B, T / L",EL,9.05 / 10.58,%,text,Conclusion 4
+Wei-01-o1,Wei-01,"양방향, 패턴 3",열류와의 어긋남,15,°,text,p.6
+Wei-02-o1,Wei-02,단방향,1차 수지상 각도 (수평 대비),60,°,figure_label,Fig. 1c–d
+Wei-03-o1,Wei-03,층 중간 높이,G/R,20–100,K·s/mm²,text,p.3
+Wei-04-o1,Wei-04,용융풀 표면,Marangoni 유속,150,mm/s,text,p.3
+Liu-03-o1,Liu-03,Fe 0 / 5 / 10 / 15 wt%,표면 경도,266 / 254 / 244 / 228,HV,figure_label,Fig. 8
+Liu-02-o1,Liu-02,Fe 0 / 5 / 10 / 15 wt%,저각 경계 분율 (2–15°),50 / 61.4 / 81 / 41.6,%,text,Section 3.2

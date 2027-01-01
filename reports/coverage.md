@@ -4,19 +4,26 @@ concept 쌍마다 근거 문헌과 관계 의미. 독립 문헌 수가 많을수
 
 | 입력 | 출력 | 문헌 수 | 문헌 (관계 의미) |
 |---|---|---|---|
-| I-06 주사 전략 | S-16 주요 texture 성분 | 4 | Dinda2012 (mechanism); Kumar2024 (observed_association); Pan2026 (causal_claim); Wei2015 (mechanism) |
+| I-06 주사 전략 | S-16 주요 texture 성분 | 5 | Dinda2012 (mechanism); Kumar2024 (observed_association); Marattukalam2020 (observed_association); Pan2026 (causal_claim); Wei2015 (mechanism) |
+| S-16 주요 texture 성분 | O-01 강도 | 4 | Gokcekaya2021 (causal_claim); Kumar2024 (mechanism); Li2021 (causal_claim); Marattukalam2020 (causal_claim) |
 | S-04 온도구배 G | S-12 등축정 분율·CET | 4 | Gaumann2001 (mechanism); Hunt1984 (mechanism); Khan2026 (mechanism); LiS2022 (mechanism) |
 | I-12 분말 혼합비 (경사 조성) | S-17 상 구성 | 3 | Carroll2016 (computational_prediction); Cigir2026 (observed_association); Pan2026 (observed_association) |
 | I-09 분말 조성 | S-13 결정립 크기·종횡비 | 3 | Khan2026 (mechanism); Liu2022 (observed_association); Xue2019 (causal_claim) |
-| I-09 분말 조성 | S-16 주요 texture 성분 | 3 | Chen2020 (observed_association); Liu2022 (observed_association); Radhakrishnan2024 (observed_association) |
+| I-09 분말 조성 | S-16 주요 texture 성분 | 3 | Chen2020 (observed_association); Liu2022 (causal_claim); Radhakrishnan2024 (observed_association) |
 | I-12 분말 혼합비 (경사 조성) | S-22 균열·기공 | 3 | Carroll2016 (mechanism); Ghanavati2025 (observed_association); Kim2021 (observed_association) |
 | I-15 하중 방향 | O-01 강도 | 3 | Gokcekaya2021 (causal_claim); Kumar2024 (mechanism); Li2021 (causal_claim) |
 | S-08 국부 조성 | S-21 1차 응고상 | 2 | DeNonno2024 (causal_claim); Martin2025 (causal_claim) |
 | I-06 주사 전략 | S-13 결정립 크기·종횡비 | 2 | Dinda2012 (observed_association); Kumar2024 (observed_association) |
-| S-16 주요 texture 성분 | O-01 강도 | 2 | Kumar2024 (mechanism); Li2021 (causal_claim) |
 | I-12 분말 혼합비 (경사 조성) | S-10 응고 형태 | 2 | Carroll2016 (observed_association); Cigir2026 (observed_association) |
+| S-04 온도구배 G | S-16 주요 texture 성분 | 2 | Gokcekaya2021 (causal_claim); Ramakrishnan2025 (mechanism) |
+| S-05 성장 속도 R | S-16 주요 texture 성분 | 2 | Gokcekaya2021 (causal_claim); Ramakrishnan2025 (mechanism) |
+| I-02 주사 속도 V | S-05 성장 속도 R | 2 | Gokcekaya2021 (computational_prediction); Rappaz1989 (mechanism) |
 | S-16 주요 texture 성분 | O-02 연신율 | 2 | Gokcekaya2021 (causal_claim); Marattukalam2020 (causal_claim) |
 | S-06 냉각 속도 G·R | S-15 Texture 세기 | 2 | Chechik2021 (observed_association); Khodabakhshi2024 (observed_association) |
+| I-05 에너지 밀도 | S-01 용융풀 깊이·폭 | 2 | Chechik2021 (observed_association); LiS2022 (observed_association) |
+| S-23 용융풀 유동 (Marangoni) | S-09 조성 불균일 | 2 | Chen2020 (causal_claim); Wei2015 (computational_prediction) |
+| S-06 냉각 속도 G·R | S-24 2차 수지상 간격 λ2 | 2 | Ahsan2024 (causal_claim); LiS2022 (computational_prediction) |
+| S-22 균열·기공 | O-02 연신율 | 2 | Carroll2015 (causal_claim); Ghanavati2025 (causal_claim) |
 | I-12 분말 혼합비 (경사 조성) | S-15 Texture 세기 | 1 | Pan2026 (observed_association) |
 | I-12 분말 혼합비 (경사 조성) | S-16 주요 texture 성분 | 1 | Pan2026 (observed_association) |
 | I-12 분말 혼합비 (경사 조성) | S-13 결정립 크기·종횡비 | 1 | Pan2026 (observed_association) |
@@ -40,9 +47,6 @@ concept 쌍마다 근거 문헌과 관계 의미. 독립 문헌 수가 많을수
 | I-13 층간 휴지 시간 | S-12 등축정 분율·CET | 1 | Ahsan2024 (mechanism) |
 | I-01 레이저 출력 P | S-04 온도구배 G | 1 | Ramakrishnan2025 (computational_prediction) |
 | I-13 층간 휴지 시간 | S-04 온도구배 G | 1 | Ramakrishnan2025 (computational_prediction) |
-| S-04 온도구배 G | S-16 주요 texture 성분 | 1 | Ramakrishnan2025 (mechanism) |
-| S-05 성장 속도 R | S-16 주요 texture 성분 | 1 | Ramakrishnan2025 (mechanism) |
-| I-02 주사 속도 V | S-05 성장 속도 R | 1 | Rappaz1989 (mechanism) |
 | S-03 경계 법선 각 θ | S-05 성장 속도 R | 1 | Rappaz1989 (mechanism) |
 | M-09 어긋남 각 ψ | S-16 주요 texture 성분 | 1 | Rappaz1989 (mechanism) |
 | M-07 핵생성 자리 밀도 | S-12 등축정 분율·CET | 1 | Hunt1984 (mechanism) |
@@ -74,3 +78,26 @@ concept 쌍마다 근거 문헌과 관계 의미. 독립 문헌 수가 많을수
 | I-09 분말 조성 | M-04 성장 제한 인자 Q | 1 | Khan2026 (observed_association) |
 | M-04 성장 제한 인자 Q | S-12 등축정 분율·CET | 1 | Khan2026 (mechanism) |
 | I-05 에너지 밀도 | S-15 Texture 세기 | 1 | Khan2026 (observed_association) |
+| S-02 용융풀 길이·꼬리 형상 | S-06 냉각 속도 G·R | 1 | Chechik2021 (observed_association) |
+| I-05 에너지 밀도 | S-22 균열·기공 | 1 | Chechik2021 (causal_claim) |
+| I-01 레이저 출력 P | S-01 용융풀 깊이·폭 | 1 | Cigir2026 (observed_association) |
+| I-01 레이저 출력 P | S-07 Dilution D | 1 | Martin2025 (observed_association) |
+| S-07 Dilution D | S-08 국부 조성 | 1 | Martin2025 (causal_claim) |
+| I-10 기판 조성 | S-09 조성 불균일 | 1 | Tyagi2024 (observed_association) |
+| S-07 Dilution D | M-08 기판–증착층 결정 관계 | 1 | Khodabakhshi2024 (mechanism) |
+| S-04 온도구배 G | S-11 1차 수지상 간격 λ1 | 1 | Ramakrishnan2025 (computational_prediction) |
+| S-05 성장 속도 R | S-11 1차 수지상 간격 λ1 | 1 | Ramakrishnan2025 (computational_prediction) |
+| S-13 결정립 크기·종횡비 | O-01 강도 | 1 | Gokcekaya2021 (causal_claim) |
+| I-15 하중 방향 | O-02 연신율 | 1 | Gokcekaya2021 (observed_association) |
+| I-06 주사 전략 | S-11 1차 수지상 간격 λ1 | 1 | Marattukalam2020 (causal_claim) |
+| S-11 1차 수지상 간격 λ1 | O-01 강도 | 1 | Marattukalam2020 (observed_association) |
+| I-06 주사 전략 | S-22 균열·기공 | 1 | Marattukalam2020 (causal_claim) |
+| S-22 균열·기공 | O-01 강도 | 1 | Marattukalam2020 (causal_claim) |
+| I-09 분말 조성 | O-01 강도 | 1 | Xue2019 (observed_association) |
+| I-09 분말 조성 | O-02 연신율 | 1 | Xue2019 (causal_claim) |
+| I-09 분말 조성 | M-03 응고 온도 구간 ΔT₀ | 1 | Xue2019 (computational_prediction) |
+| I-09 분말 조성 | S-12 등축정 분율·CET | 1 | Xue2019 (causal_claim) |
+| S-03 경계 법선 각 θ | S-16 주요 texture 성분 | 1 | Wei2015 (mechanism) |
+| S-04 온도구배 G | S-10 응고 형태 | 1 | Wei2015 (computational_prediction) |
+| S-05 성장 속도 R | S-10 응고 형태 | 1 | Wei2015 (computational_prediction) |
+| I-09 분말 조성 | O-03 경도 | 1 | Liu2022 (causal_claim) |

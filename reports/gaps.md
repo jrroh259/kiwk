@@ -1,8 +1,8 @@
 # Gaps: 근거가 비어 있는 곳
 
-- DED에서 미세조직 → 물성 관계: 8건 (모든 공정 포함 13건)
-- DED에서 조성 → 미세조직 관계: 15건, 그중 결합 비교가 아닌 것 5건 (Pan-05, Liu-01, Liu-02, Rad-04, Rad-05)
-- Input → Output 직행 엣지 (중간 상태 미측정): 1건 (Kim-02)
+- DED에서 미세조직 → 물성 관계: 8건 (모든 공정 포함 17건)
+- DED에서 조성 → 미세조직 관계: 16건, 그중 결합 비교가 아닌 것 5건 (Pan-05, Liu-01, Liu-02, Rad-04, Rad-05)
+- Input → Output 직행 엣지 (중간 상태 미측정): 4건 (Kim-02, Liu-03, Xue-03, Xue-04)
 
 ## 아직 관계가 없는 concept
 
@@ -11,13 +11,8 @@
 - I-07 예열·층간 온도 (Input, Processing)
 - I-08 높이 제어 (DMT) (Input, Processing)
 - I-11 기판 결정 상태 (Input, Composition)
-- S-02 용융풀 길이·꼬리 형상 (Intermediate, Thermal)
-- S-07 Dilution D (Intermediate, Composition)
-- S-09 조성 불균일 (Intermediate, Composition)
 - M-01 액상선 기울기 m (Intermediate, Solidification)
 - M-02 분배계수 k (Intermediate, Solidification)
-- M-03 응고 온도 구간 ΔT₀ (Intermediate, Solidification)
 - M-05 조성적 과냉 지표 (Intermediate, Solidification)
 - M-06 계면 에너지 이방성 ε (Intermediate, Solidification)
 - M-10 수지상 끝 과냉 (Intermediate, Solidification)
-- S-11 1차 수지상 간격 λ1 (Intermediate, Microstructure)

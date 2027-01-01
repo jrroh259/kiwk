@@ -37,6 +37,7 @@ M-10,수지상 끝 과냉,Dendrite tip undercooling,Intermediate,Solidification,
 S-21,1차 응고상,Primary solidification phase,Intermediate,Solidification,—,measured,FCC / BCC 등 먼저 응고하는 상,계산(액상선) vs 측정(XRD) 구분,조성 · 속도 경쟁
 S-10,응고 형태,Solidification morphology,Intermediate,Microstructure,—,measured,평면/셀/수지상,분류 기준,G/R
 S-11,1차 수지상 간격 λ1,PDAS,Intermediate,Microstructure,μm,measured,셀·수지상 사이 거리,측정 방향,"냉각 속도 역산, G·R 교차 확인"
+S-24,2차 수지상 간격 λ2,SDAS,Intermediate,Microstructure,μm,measured,2차 수지상 팔 사이 거리,측정 단면·방향; PDAS와 구분,국부 냉각 속도 역산 (λ2 ∝ (dT/dt)^−n)
 S-12,등축정 분율·CET,Equiaxed fraction / CET,Intermediate,Microstructure,%,measured,"등축정 면적 분율, 전환 위치",등축 판정 기준,CET
 S-13,결정립 크기·종횡비,Grain size / aspect ratio,Intermediate,Microstructure,μm,measured,EBSD 결정립 크기와 종횡비,경계각 기준 (보통 15°),경쟁 성장 결과
 S-14,성장 방향 전환 위치,Growth direction switch,Intermediate,Microstructure,—,measured,측면 가지로 <100>을 바꾼 위치,보고가 드묾,약 30° 기준 (Pham 2020)
