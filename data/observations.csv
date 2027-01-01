@@ -69,3 +69,21 @@ Wei-03-o1,Wei-03,층 중간 높이,G/R,20–100,K·s/mm²,text,p.3
 Wei-04-o1,Wei-04,용융풀 표면,Marangoni 유속,150,mm/s,text,p.3
 Liu-03-o1,Liu-03,Fe 0 / 5 / 10 / 15 wt%,표면 경도,266 / 254 / 244 / 228,HV,figure_label,Fig. 8
 Liu-02-o1,Liu-02,Fe 0 / 5 / 10 / 15 wt%,저각 경계 분율 (2–15°),50 / 61.4 / 81 / 41.6,%,text,Section 3.2
+Liu-05-o1,Liu-05,Fe 0 / 5 / 10 / 15 wt%,마모 질량 감소율,0.53 / 0.88 / 1.14 / 1.98,%,figure_label,Fig. 8
+Ghanavati-04-o1,Ghanavati-04,FGM-25% / FGM-50%,인성,9.5 / 24,kJ/mm³,text,Abstract; Section 3
+LiS-07-o1,LiS-07,주상 / 등축,평균 Taylor factor,2.39 / 3.15,—,text,Section 4.2
+LiS-08-o1,LiS-08,주상 / 등축,전위 강화 기여,118.6 / 187.3,MPa,text,Section 4.2
+Kum-06-o1,Kum-06,hatch 74°,전위 밀도,2.67e14,m⁻²,table,Table 1
+Pan-11-o1,Pan-11,100% SS316L / 초기 혼합층 / 100% IN625,미세경도,236 / 218 / 284,HV,text,Section 3.4.1
+Tyagi-04-o1,Tyagi-04,bimetal / 316L / IN625,UTS,550.2 / 622.9 / 752.3,MPa,text,Section 3.5
+Ramakrishnan-04-o1,Ramakrishnan-04,AD / HT IN625-IN738,YS / UTS / EL,842 / 1170 / 16.64 → 1131 / 1382 / 11.60,MPa / MPa / %,table,Table 8
+Ramakrishnan-06-o1,Ramakrishnan-06,AD IN738-IN625,YS / UTS / EL,732 / 1075 / 34.43,MPa / MPa / %,table,Table 8
+Chechik-09-o1,Chechik-09,Wall D,경도 감소,8,%,text,Section 3.1
+LiS-10-o1,LiS-10,주상 / 등축,전위 밀도,2.06e13 / 2.38e13,m⁻²,text,Section 4.2.3
+LiS-09-o1,LiS-09,주상 / 등축,Hall–Petch 기여,41.7 / 50.3,MPa,text,Section 4.2.2
+Dinda-03-o1,Dinda-03,800 °C 시효,미세경도,370,HV,text,Section 3
+Ahsan-04-o1,Ahsan-04,316L / IN625 / bimetal,YS 증가,42.5 / 23.6 / 24.9,%,text,Section 4.3
+Li-03-o1,Li-03,VD / HD / OD,YS,899.7 / 937.3 / 1016.7,MPa,text,Abstract
+Carroll-03-o1,Carroll-03,하부 vs 상부 T 시편,YS / UTS 차이,25 / 46,MPa,text,Section 3
+Kum-07-o1,Kum-07,"Hatch rot 0 / 60 / 74 / 90°, BD 평행면",미세경도,241 / 252 / 250 / 244,HV,table,Table 2
+Kum-07-o2,Kum-07,"Hatch rot 0 / 60 / 74 / 90°, BD 수직면",미세경도,213 / 209 / 201 / 204,HV,table,Table 2
