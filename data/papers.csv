@@ -1,6 +1,6 @@
 paper_id,authors,year,topic,doi,material,process,corpus_role,source_read,status,elements,varied_elements
-Pan2026,Pan et al.,2026,SS316L–IN625 경사 조성 L-DED,10.1016/j.matchar.2026.116255,SS316L/IN625,L-DED (LENS),core,pdf,시범 추출 10건,Fe;Cr;Ni;Mo;Nb;Mn;Si,Ni;Nb;Mo;Fe
-Martin2025,Martin et al.,2025,"316L on IN625, dilution과 1차상 (operando XRD)",10.1016/j.jmrt.2025.04.278,316L/IN625,L-DED (wire),core,pdf,추출 6건,Fe;Cr;Ni;Mo;Nb;Mn;Si,Ni;Fe
+Pan2026,Pan et al.,2026,SS316L–IN625 경사 조성 L-DED,10.1016/j.matchar.2026.116255,SS316L/IN625,L-DED (LENS),core,pdf,시범 추출 13건,Fe;Cr;Ni;Mo;Nb;Mn;Si,Ni;Nb;Mo;Fe
+Martin2025,Martin et al.,2025,"316L on IN625, dilution과 1차상 (operando XRD)",10.1016/j.jmrt.2025.04.278,316L/IN625,L-DED (wire),core,pdf,추출 5건,Fe;Cr;Ni;Mo;Nb;Mn;Si,Ni;Fe
 Kim2021,Kim et al.,2021,"IN718–316L FGM, 10 wt% 단계",10.1016/j.addma.2021.102288,IN718/316L,L-DED (LENS),core,pdf,추출 5건,Ni;Cr;Fe;Nb;Mo;Ti;Al,Ni;Nb;Fe
 Tyagi2024,Tyagi et al.,2024,316L–IN625 계면 epitaxy,10.1016/j.jmrt.2024.11.130,316L/IN625,L-DED (wire),core,pdf,추출 6건,Fe;Cr;Ni;Mo;Nb,Ni;Fe
 Ghanavati2025,Ghanavati et al.,2025,316L–IN718 전이 설계와 액화 균열,10.1016/j.matchar.2024.114697,316L/IN718,L-DED,core,pdf,추출 5건,Fe;Cr;Ni;Mo;Nb;Ti;Al,Ni;Nb;Fe
@@ -28,4 +28,8 @@ Chen2020,Chen et al.,2020,316L/IN625 bimetal 적층 순서와 계면·균열,10.
 Radhakrishnan2024,Radhakrishnan et al.,2024,"CoCrxFeNi DED, Cr 함량 → 열전도도 → 결정립 형태",10.1016/j.addma.2024.104387,CoCrxFeNi (Cr 0–24 at%),L-DED (powder),core,pdf,추출 5건,Co;Cr;Fe;Ni,Cr
 DeNonno2024,DeNonno et al.,2024,"316L 레이저 와이어 DED, 응고 모드(FA/AF)와 texture",10.1016/j.matchar.2024.113916,316L,L-DED (wire),core,pdf,추출 7건,Fe;Cr;Ni;Mo;Mn;Si,Ni;Cr;Mn
 Kumar2024,Kumar et al.,2024,"316L LPBF, hatch 회전각 → texture, Taylor factor, 압축 거동",10.1016/j.jallcom.2023.173040,316L,PBF,property_link,pdf,추출 8건,Fe;Cr;Ni;Mo,
+Han2025,Han et al.,2025,노즐 stand-off 거리 → 용융풀 경계 곡률 → texture·결정립·인장,10.1016/j.jallcom.2025.179145,IN718 on 316L,L-DED (powder),core,pdf,추출 5건,Ni;Cr;Fe;Nb;Mo;Ti;Al,
+Chen2021,Chen Y. et al.,2021,"IN718 DED 방사광 in situ 영상·회절: Marangoni 유동, G, 상, 응력",10.1016/j.actamat.2021.116777,IN718,"L-DED (powder, 재현 장치)",core,pdf,추출 4건,Ni;Cr;Fe;Nb;Mo;Ti;Al,
+Haxhimali2006,Haxhimali et al.,2006,조성 의존 계면 이방성 → 수지상 성장 방향 선택 (<100>→<110>),10.1038/nmat1693,Al–Zn (5–90 wt% Zn),phase-field + Bridgman·DS,principle,pdf,원리 3건,Al;Zn,Zn
+Nalajala2026,Nalajala et al.,2026,"CMSX-4 단결정 L-DED, 층별 출력·속도 변경으로 G 유지와 에피택셜 성장",10.1016/j.mtla.2026.102882,CMSX-4 on CMSX-4 단결정,"L-DED (powder), IR 측정 + 모사",core,pdf,추출 6건,Ni;Co;Cr;W;Al;Ta;Re;Ti;Mo;Hf,
 Khan2026,Khan et al.,2026,"CoCrNi+Ti PBF, Q 기반 미세화의 한계",10.1016/j.addma.2026.105279,"CoCrNi, (CoCrNi)97Ti3","LPBF (in-situ), 주조, 단일 트랙",core,pdf,추출 5건,Co;Cr;Ni;Ti,Ti

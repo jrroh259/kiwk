@@ -29,6 +29,7 @@ data/
   observations.csv  관측값: 재사용할 숫자와 그 위치, 값의 성격(표/본문/그림 판독)
   vocab.json        허용 값 목록 (드롭다운 역할)
 scripts/
+  consolidate.py    세부 변수를 실험 단위 블록으로 합침 (원래 id → 블록 id는 data/concept_merge_map.csv)
   validate.py       ID 중복, 없는 참조, 허용되지 않은 값 검사
   build.py          docs/data/graph.json과 reports/*.md 생성
   bundle.py         검사 + 빌드 후 GitHub에 올릴 파일을 github_upload.zip으로 묶음
@@ -60,6 +61,7 @@ reports/
 5. **검사와 빌드:**
 
 ```bash
+python scripts/consolidate.py   # 원본 CSV를 새로 만든 직후 한 번만 (이미 합친 파일이면 멈춤)
 python scripts/validate.py   # 오류가 0이어야 함
 python scripts/build.py      # 차트 데이터와 보고서 갱신
 python scripts/bundle.py     # 위 두 단계 + 업로드용 github_upload.zip 생성

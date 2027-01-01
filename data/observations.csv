@@ -87,3 +87,9 @@ Li-03-o1,Li-03,VD / HD / OD,YS,899.7 / 937.3 / 1016.7,MPa,text,Abstract
 Carroll-03-o1,Carroll-03,하부 vs 상부 T 시편,YS / UTS 차이,25 / 46,MPa,text,Section 3
 Kum-07-o1,Kum-07,"Hatch rot 0 / 60 / 74 / 90°, BD 평행면",미세경도,241 / 252 / 250 / 244,HV,table,Table 2
 Kum-07-o2,Kum-07,"Hatch rot 0 / 60 / 74 / 90°, BD 수직면",미세경도,213 / 209 / 201 / 204,HV,table,Table 2
+Han-02-o1,Han-02,ND / FP / PD1 / PD2,texture 최대 세기 (BD),3.52 / 6.79 / 4.19 / 8.61,MUD,text,Section 3.2
+Han-03-o1,Han-03,ND / FP / PD2,조대립 (>200 μm) 면적 분율,21.5 / 38.6 / 45.3,%,text,Section 3.2
+Han-04-o1,Han-04,PD1 / PD2,UTS,969.8 / 735.9,MPa,text,Section 3.3
+Han-05-o1,Han-05,ND / PD2,연신율,18 / 15,%,text,Section 3.3
+Chen21-03-o1,Chen21-03,사후 회절,MC / Laves,1.1 / 0.5,vol%,text,Section 4.3
+Hax-03-o1,Hax-03,Zn 함량,<100> 유지 한계 / <110> 시작,25 / 55,wt%,text,Fig. 4 설명

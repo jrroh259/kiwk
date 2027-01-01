@@ -1,0 +1,3 @@
+rel_id,paper_id,process_scope,specimen,inputs,output,direction,baseline,co_varied,joint,evidence,semantics,mechanism_text,mechanism_level,value_text,locator,review_status
+Pan-07,Pan2026,calc,100% IN625 (계산),S-17,S-17,increase,편석 없는 명목 조성,없음,false,computed,computational_prediction,Scheil 편석 시 Laves 구동력 1100–1180 °C에서 양수,computed,고상 분율 0.95 FCC 조성,Fig. 7; p.6–8,unresolved
+Martin-05,Martin2025,DED,"316L on IN625, 1층",S-07,S-07,increase,순수 316L,"출력, 응고 속도",true,measured+computed,causal_claim,IN625 기판과의 희석으로 첫 층 Ni가 늘고 상평형도가 바뀜 (저자 결론),author_inference,1층 Ni 28 wt% (900 W) / 16 wt% (780 W),"Fig. 4, 11; Section 5",unresolved
